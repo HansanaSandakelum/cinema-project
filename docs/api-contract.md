@@ -370,21 +370,21 @@ Answer (200):
 {
   "items": [
     {
-      "id": "salted-popcorn",
-      "name": "Salted popcorn",
-      "description": "Large tub, to share",
-      "imageUrl": "/uploads/poster.png",
+      "id": "solo-combo",
+      "name": "Solo combo",
+      "description": "Salted popcorn, soft drink",
+      "imageUrl": "/src/mocks/food/solo-combo.webp",
       "price": {
-        "amount": 85000,
+        "amount": 120000,
         "currency": "LKR"
       },
-      "category": "snack",
+      "category": "combo",
       "available": true
     }
   ],
   "page": 1,
-  "pageSize": 6,
-  "total": 6
+  "pageSize": 18,
+  "total": 18
 }
 ```
 
@@ -407,9 +407,9 @@ Answer (200):
   "updatedAt": "2026-12-28",
   "sections": [
     {
-      "heading": "Change or cancel",
+      "heading": "All sales are final",
       "paragraphs": [
-        "Up to [2 hours] before the movie, from My account. The refund goes back to the card you paid with."
+        "Tickets cannot be cancelled, changed or refunded after you pay. Please check the movie, day, time and seats first."
       ]
     }
   ]
@@ -678,104 +678,6 @@ Answer (200):
     "currency": "LKR"
   },
   "qrPayload": "TEST:YC4829:00000010",
-  "createdAt": "2026-12-28T04:30:00.000Z"
-}
-```
-
-### POST /bookings/:reference/cancel
-
-Cancels and refunds, up to [2 hours] before the movie.
-
-Errors: `NOT_ALLOWED`, `NOT_FOUND`.
-
-```http
-POST /api/v1/bookings/YC4829/cancel
-X-Booking-Token: 00000010-0000-4000-8000-000000000000
-```
-
-Answer (201):
-
-```json
-{
-  "reference": "YC4829",
-  "status": "cancelled",
-  "showtime": {
-    "id": "st-2026-12-29-1940",
-    "movieId": "mov-jumanji",
-    "hallId": "hall-1",
-    "startsAt": "2026-12-29T14:10:00.000Z",
-    "endsAt": "2026-12-29T16:16:00.000Z",
-    "format": "2D",
-    "availability": "filling",
-    "priceFrom": {
-      "amount": 120000,
-      "currency": "LKR"
-    }
-  },
-  "movie": {
-    "id": "mov-jumanji",
-    "slug": "jumanji-open-world",
-    "title": "Jumanji: Open World",
-    "synopsis": "Two worlds collide, and there is one last game to finish.",
-    "genres": [
-      "Adventure",
-      "Comedy"
-    ],
-    "language": "English",
-    "subtitles": [],
-    "durationMin": 126,
-    "releaseDate": "2026-12-25",
-    "originCountry": "US",
-    "status": "showing",
-    "posterUrl": "/src/mocks/posters/jumanji.jpg",
-    "cast": [
-      {
-        "name": "Dwayne Johnson",
-        "role": ""
-      }
-    ],
-    "director": "[Director]",
-    "featured": false
-  },
-  "hall": {
-    "id": "hall-1",
-    "name": "The hall",
-    "description": "One hall. All stars.",
-    "features": [
-      "Screen width [00 m]",
-      "Picture [Projector]",
-      "Sound [Sound system]"
-    ],
-    "seatCount": 112,
-    "accessibleSeatCount": 2,
-    "photoUrl": "/src/assets/hall.jpg"
-  },
-  "seats": [
-    {
-      "id": "B8",
-      "type": "standard",
-      "price": {
-        "amount": 120000,
-        "currency": "LKR"
-      }
-    }
-  ],
-  "food": [
-    {
-      "id": "salted-popcorn",
-      "quantity": 1,
-      "name": "Salted popcorn",
-      "price": {
-        "amount": 85000,
-        "currency": "LKR"
-      }
-    }
-  ],
-  "pickup": "before",
-  "total": {
-    "amount": 325000,
-    "currency": "LKR"
-  },
   "createdAt": "2026-12-28T04:30:00.000Z"
 }
 ```
@@ -1292,7 +1194,7 @@ Answer (201):
 
 ```json
 {
-  "id": "st-00000024",
+  "id": "st-00000023",
   "movieId": "mov-king",
   "hallId": "hall-1",
   "startsAt": "2027-01-08T04:00:00.000Z",
@@ -1326,7 +1228,7 @@ Send only what changes.
 Errors: `SCHEDULE_CLASH`, `VALIDATION_FAILED`, `NOT_FOUND`.
 
 ```http
-PATCH /api/v1/admin/showtimes/st-00000024
+PATCH /api/v1/admin/showtimes/st-00000023
 ```
 
 ```json
@@ -1339,7 +1241,7 @@ Answer (200):
 
 ```json
 {
-  "id": "st-00000024",
+  "id": "st-00000023",
   "movieId": "mov-king",
   "hallId": "hall-1",
   "startsAt": "2027-01-08T05:00:00.000Z",
@@ -1373,7 +1275,7 @@ Removes a showing and refunds everyone who has a ticket.
 Errors: `NOT_FOUND`.
 
 ```http
-DELETE /api/v1/admin/showtimes/st-00000024
+DELETE /api/v1/admin/showtimes/st-00000023
 ```
 
 Answer (200):
@@ -1514,7 +1416,7 @@ Answer (201):
     }
   ],
   "featured": false,
-  "id": "mov-0000004f",
+  "id": "mov-0000004e",
   "slug": "new-movie",
   "showingsThisWeek": 0
 }
@@ -1527,7 +1429,7 @@ Send only what changes.
 Errors: `VALIDATION_FAILED`, `NOT_FOUND`.
 
 ```http
-PATCH /api/v1/admin/movies/mov-0000004f
+PATCH /api/v1/admin/movies/mov-0000004e
 ```
 
 ```json
@@ -1560,7 +1462,7 @@ Answer (200):
     }
   ],
   "featured": true,
-  "id": "mov-0000004f",
+  "id": "mov-0000004e",
   "slug": "new-movie",
   "showingsThisWeek": 0
 }
@@ -2138,23 +2040,23 @@ Answer (200):
 {
   "items": [
     {
-      "id": "salted-popcorn",
-      "name": "Salted popcorn",
-      "description": "Large tub, to share",
-      "imageUrl": "/uploads/poster.png",
+      "id": "solo-combo",
+      "name": "Solo combo",
+      "description": "Salted popcorn, soft drink",
+      "imageUrl": "/src/mocks/food/solo-combo.webp",
       "price": {
-        "amount": 85000,
+        "amount": 120000,
         "currency": "LKR"
       },
-      "category": "snack",
-      "stock": 121,
+      "category": "combo",
+      "stock": 60,
       "soldAt": "both",
       "available": true
     }
   ],
   "page": 1,
-  "pageSize": 6,
-  "total": 6
+  "pageSize": 18,
+  "total": 18
 }
 ```
 
@@ -2176,7 +2078,7 @@ POST /api/v1/admin/food
     "amount": 30000,
     "currency": "LKR"
   },
-  "category": "drink",
+  "category": "coffee_tea",
   "stock": 50,
   "soldAt": "both",
   "onSale": true
@@ -2193,10 +2095,10 @@ Answer (201):
     "amount": 30000,
     "currency": "LKR"
   },
-  "category": "drink",
+  "category": "coffee_tea",
   "stock": 50,
   "soldAt": "both",
-  "id": "food-0000005a",
+  "id": "food-00000059",
   "available": true
 }
 ```
@@ -2208,7 +2110,7 @@ Send only what changes.
 Errors: `VALIDATION_FAILED`, `NOT_FOUND`.
 
 ```http
-PATCH /api/v1/admin/food/food-0000005a
+PATCH /api/v1/admin/food/food-00000059
 ```
 
 ```json
@@ -2227,10 +2129,10 @@ Answer (200):
     "amount": 30000,
     "currency": "LKR"
   },
-  "category": "drink",
+  "category": "coffee_tea",
   "stock": 0,
   "soldAt": "both",
-  "id": "food-0000005a",
+  "id": "food-00000059",
   "available": false
 }
 ```
@@ -2297,7 +2199,7 @@ Answer (201):
   "howItApplies": "Applied for you at checkout",
   "startsAt": "2027-01-31T18:30:00.000Z",
   "membersOnly": false,
-  "id": "offer-0000005e",
+  "id": "offer-0000005d",
   "timesUsed": 0,
   "state": "scheduled"
 }
@@ -2310,7 +2212,7 @@ Send only what changes. To end an offer now, set `endsAt` to this moment.
 Errors: `VALIDATION_FAILED`, `NOT_FOUND`.
 
 ```http
-PATCH /api/v1/admin/offers/offer-0000005e
+PATCH /api/v1/admin/offers/offer-0000005d
 ```
 
 ```json
@@ -2329,7 +2231,7 @@ Answer (200):
   "howItApplies": "Applied for you at checkout",
   "startsAt": "2027-01-31T18:30:00.000Z",
   "membersOnly": false,
-  "id": "offer-0000005e",
+  "id": "offer-0000005d",
   "timesUsed": 0,
   "endsAt": "2027-03-31T18:29:00.000Z",
   "state": "scheduled"
@@ -2584,7 +2486,7 @@ Answer (201):
   ],
   "pointsHistory": [
     {
-      "id": "pts-00000063",
+      "id": "pts-00000062",
       "description": "Sorry for the late start",
       "date": "2026-12-28",
       "change": 50,
@@ -2647,7 +2549,7 @@ Answer (201):
   "name": "New Person",
   "email": "new@example.com",
   "role": "kitchen",
-  "id": "staff-00000066",
+  "id": "staff-00000065",
   "status": "invited"
 }
 ```
@@ -2659,7 +2561,7 @@ Changes `role` or `status`. The last active manager cannot be changed.
 Errors: `NOT_ALLOWED`, `NOT_FOUND`.
 
 ```http
-PATCH /api/v1/admin/staff/staff-00000066
+PATCH /api/v1/admin/staff/staff-00000065
 ```
 
 ```json
@@ -2675,7 +2577,7 @@ Answer (200):
   "name": "New Person",
   "email": "new@example.com",
   "role": "box_office",
-  "id": "staff-00000066",
+  "id": "staff-00000065",
   "status": "invited"
 }
 ```

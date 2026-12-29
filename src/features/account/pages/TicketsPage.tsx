@@ -58,7 +58,7 @@ function OtherBookings({ bookings }: { bookings: Booking[] }) {
     <section className="motion-seen mt-6">
       <h2 className="text-soft">{t('visits.other')}</h2>
       <ul>
-        {bookings.map(({ reference, status, movie, showtime }) => (
+        {bookings.map(({ reference, status, movie, showtime, total }) => (
           <li key={reference}>
             <Link
               to={`/tickets/${reference}`}
@@ -71,7 +71,11 @@ function OtherBookings({ bookings }: { bookings: Booking[] }) {
                 })}
               </span>
               {(status === 'pending' || status === 'cancelled' || status === 'refunded') && (
-                <span className="text-soft">{t(`visits.status.${status}`)}</span>
+                <span className="text-soft">
+                  {status !== 'pending' && total.amount > 0
+                    ? t(`visits.money.${status}`, { total: formatMoney(total) })
+                    : t(`visits.status.${status}`)}
+                </span>
               )}
             </Link>
           </li>

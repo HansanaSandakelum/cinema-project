@@ -11,7 +11,7 @@ import { steadyRandom } from './random';
 import { seedBookings } from './seedBookings';
 import type { MockShowtime, MockState } from './types';
 
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 4;
 export const DAYS_ON_SALE = 7;
 /** Sample prices. */
 export const samplePrices = { standard: rupees(1200), premium: rupees(1800) };

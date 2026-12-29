@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useFood } from '@/features/food';
+import { useIsPhone } from '@/shared/lib/useMediaQuery';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { PageMeta, PageTitle } from '@/shared/ui/PageTitle';
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton';
@@ -9,19 +11,20 @@ import { useBookingBar } from '../components/flow/barContent';
 import { useBookingFlow } from '../components/flow/bookingFlow';
 import { refusedFood, useCurrentQuote } from '../components/flow/useCurrentQuote';
 import { QuoteProblem } from '../components/pay/QuoteProblem';
-import { FoodStrip } from '../components/food/FoodStrip';
+import { FoodMenu, type MenuView } from '../components/food/FoodMenu';
 import { foodReadyAt } from '../model/foodReady';
 import { useBookingStore } from '../model/store';
 import type { Pickup } from '../model/schemas';
 
-const MOST_OF_EACH = 10;
+const wholeMenu: MenuView = { tab: 'all', search: '' };
 
-/** Step 2: food and drinks. Nobody has to buy any. */
+/** Step 3: food and drinks. Nobody has to buy any. */
 export function FoodPage() {
   const { t } = useTranslation('booking');
   const navigate = useNavigate();
   const flow = useBookingFlow();
   const { showtime, draft } = flow;
+  const isPhone = useIsPhone();
   const food = useFood();
   const current = useCurrentQuote(flow);
   const change = useBookingStore((store) => store.change);
@@ -34,6 +37,7 @@ export function FoodPage() {
   const items = food.data?.filter(({ id, available }) => available || draft.food[id]) ?? [];
   const soldOut = items.filter(({ available }) => !available);
   const isBlocked = isRefused || soldOut.length > 0;
+  const [view, setView] = useState<MenuView>(wholeMenu);
 
   useBookingBar({
     summary: draft.seatIds.join(', '),
@@ -41,76 +45,78 @@ export function FoodPage() {
       seats: t('bar.seats', { count: draft.seatIds.length }),
       items: t('bar.items', { count }),
     }),
-    total: current.quote?.total,
+    quote: current.quote,
+    busy: Boolean(current.quote) && !current.isCurrent && !current.error,
     label: t(count > 0 ? 'food.next' : 'food.skip'),
     phoneLabel: t(count > 0 ? 'food.nextShort' : 'food.skip'),
     dimmed: isBlocked,
     onPress: () => {
-      if (!isBlocked) void navigate(`/book/${showtime.id}/payment`);
+      // The whole menu again, so that the item that is in the way can be seen.
+      if (isBlocked) setView(wholeMenu);
+      else void navigate(`/book/${showtime.id}/payment`);
     },
   });
 
   const pickups: { value: Pickup; label: string }[] = [
-    { value: 'before', label: t('food.before', { time: foodReadyAt(showtime.startsAt) }) },
+    {
+      value: 'before',
+      label: t(isPhone ? 'food.beforeShort' : 'food.before', {
+        time: foodReadyAt(showtime.startsAt),
+      }),
+    },
     { value: 'interval', label: t('food.interval') },
   ];
 
   return (
-    <div className="flex flex-1 flex-col px-3 pb-6 max-sm:px-0 max-sm:pb-2 sm:px-6">
+    <div className="side-padding flex flex-1 flex-col pt-5 pb-4 max-sm:pt-1 max-sm:pb-4">
       <PageMeta title={t('food.meta')} />
-      <PageTitle className="sr-only">{t('food.title')}</PageTitle>
-      <div className="flex flex-wrap items-center justify-center gap-x-7 px-4.5 py-1">
-        <span aria-hidden="true" className="text-soft max-sm:hidden">
-          {t('food.pickup')}
-        </span>
-        <WordTabs
-          label={t('food.pickup')}
-          options={pickups}
-          value={draft.pickup}
-          onChange={(pickup) => change(showtime.id, { pickup })}
-          mark="colour"
-        />
+      <div className="flex flex-wrap items-center justify-between gap-x-8">
+        <PageTitle className="text-[2.25rem] leading-none font-medium tracking-[-0.045em] max-sm:text-[1.75rem]">
+          {t('food.title')}
+        </PageTitle>
+        <div className="flex items-center gap-x-5">
+          <span aria-hidden="true" className="text-soft max-sm:hidden">
+            {t('food.pickup')}
+          </span>
+          <WordTabs
+            label={t('food.pickup')}
+            options={pickups}
+            value={draft.pickup}
+            onChange={(pickup) => change(showtime.id, { pickup })}
+            mark="colour"
+          />
+        </div>
       </div>
       {current.error && !isRefused && (
-        <div className="px-4.5 pb-3 text-center">
+        <div className="pt-3">
           <QuoteProblem error={current.error} onRetry={current.retry} />
         </div>
       )}
       {food.isError && !food.data ? (
-        <div className="px-4.5">
-          <ErrorState
-            error={food.error}
-            onRetry={() => void food.refetch()}
-            retrying={food.isFetching}
-          />
-        </div>
+        <ErrorState
+          error={food.error}
+          onRetry={() => void food.refetch()}
+          retrying={food.isFetching}
+        />
       ) : !food.data ? (
-        <SkeletonGroup className="mt-3 flex min-h-104 flex-1 gap-2.5 max-sm:flex-col max-sm:gap-1">
-          {[0, 1, 2, 3, 4, 5].map((index) => (
-            <Skeleton key={index} className="flex-1" />
+        <SkeletonGroup className="mt-14 grid gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(17rem,1fr))]">
+          {Array.from({ length: 12 }, (_, index) => index).map((index) => (
+            <Skeleton key={index} className="h-25" />
           ))}
         </SkeletonGroup>
       ) : items.length === 0 ? (
-        <p className="m-auto max-w-[24em] px-4.5 text-center text-xl text-mist">
-          {t('food.empty')}
-        </p>
+        <p className="m-auto max-w-[24em] text-center text-xl text-mist">{t('food.empty')}</p>
       ) : (
-        <ul className="mt-3 flex min-h-104 flex-1 gap-2.5 overflow-x-auto max-sm:flex-col max-sm:gap-1">
-          {items.map((item, index) => (
-            <FoodStrip
-              key={item.id}
-              item={item}
-              index={index}
-              quantity={draft.food[item.id] ?? 0}
-              most={MOST_OF_EACH}
-              problem={
-                refused[item.id] ??
-                (item.available ? undefined : t('food.gone', { item: item.name }))
-              }
-              onChange={(quantity) => setFood(showtime.id, item.id, quantity)}
-            />
-          ))}
-        </ul>
+        <FoodMenu
+          view={view}
+          onView={setView}
+          items={items}
+          chosen={draft.food}
+          problemOf={(item) =>
+            refused[item.id] ?? (item.available ? undefined : t('food.gone', { item: item.name }))
+          }
+          onChange={(id, quantity) => setFood(showtime.id, id, quantity)}
+        />
       )}
     </div>
   );

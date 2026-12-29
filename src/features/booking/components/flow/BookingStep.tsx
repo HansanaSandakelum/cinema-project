@@ -102,7 +102,7 @@ function Closed({ reason, movie }: { reason: 'missing' | 'started' | 'soldOut'; 
     <StopScreen
       title={t('closed.title')}
       actions={
-        <ButtonLink to={movie ? `/movies/${movie.slug}` : '/movies'} size="large">
+        <ButtonLink to={movie ? `/movies/${movie.slug}/tickets` : '/movies'} size="large">
           {t(movie ? 'closed.action' : 'closed.movies')}
         </ButtonLink>
       }

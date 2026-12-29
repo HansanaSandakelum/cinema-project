@@ -13,7 +13,6 @@ export const site = {
     boxOfficeOpens: '[time]',
     parkingSpaces: '[00]',
     buses: '[route numbers]',
-    cancelLimit: '[2 hours]',
     lapAge: '[3]',
     ageRules: '[Age rule for each rating]',
     foodPolicy: '[Food policy]',

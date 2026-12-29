@@ -16,13 +16,16 @@
   "faq": {
     "change": {
       "q": "Can I change or cancel?",
-      "a": "Yes, up to {{cancelLimit}} before the movie, from My account. The refund goes back to the card you paid with."
+      "a": "No. All sales are final, so please check the day, time and seats before you pay. If we cancel a showing, you get your money back."
     },
     "children": {
       "q": "How old must children be?",
       "a": "{{ageRules}}. Under {{lapAge}} sit free on a parent’s lap."
     },
-    "food": { "q": "Can I bring my own food?", "a": "{{foodPolicy}}." },
+    "food": {
+      "q": "Can I bring my own food?",
+      "a": "{{foodPolicy}}."
+    },
     "access": {
       "q": "Is the building step-free?",
       "a": "Yes, with a lift from the car park and two wheelchair spaces in the front row. Book them online or call us."

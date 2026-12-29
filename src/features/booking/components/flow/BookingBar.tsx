@@ -1,70 +1,53 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { site } from '@/config/site';
-import { cx } from '@/shared/lib/cx';
 import { formatMoney } from '@/shared/lib/money';
-import { Button } from '@/shared/ui/Button';
 import { BackIcon, LogoMark } from '@/shared/ui/icons';
 import type { BookingBarContent } from './barContent';
-import { steps, type Step } from './steps';
+import { NextButton } from './NextButton';
+import { StepList } from './StepList';
+import type { stepLinks, Step } from './steps';
 
 interface BookingBarProps {
-  showtimeId: string;
   step: Step;
+  links: ReturnType<typeof stepLinks>;
   back: { to: string; label: string };
   content: BookingBarContent | null;
+  /** Opens the order. Missing when the order already stands beside the step. */
+  onOrder: (() => void) | undefined;
 }
 
 const iconLink =
   'motion-press rounded-control flex size-12 shrink-0 items-center justify-center text-mist hover:bg-seat/55 hover:text-text';
 
 /** The top bar of the booking steps. */
-export function BookingBar({ showtimeId, step, back, content }: BookingBarProps) {
+export function BookingBar({ step, links, back, content, onOrder }: BookingBarProps) {
   const { t } = useTranslation(['booking', 'common']);
-  const current = steps.indexOf(step);
   return (
-    <header className="animate-bar grid h-17 grid-cols-[1fr_auto_1fr] items-center bg-page/94 px-6 backdrop-blur-[22px] max-sm:hidden">
+    <header className="animate-bar grid h-17 grid-cols-[1fr_auto_1fr] items-center bg-page/94 px-3 backdrop-blur-[22px] max-sm:hidden lg:px-6">
       <div className="flex items-center">
-        <Link to="/" aria-label={t('common:home', { name: site.name })} className={iconLink}>
+        <Link
+          to="/"
+          aria-label={t('common:home', { name: site.name })}
+          className={`${iconLink} max-md:hidden`}
+        >
           <LogoMark />
         </Link>
         <Link to={back.to} aria-label={back.label} className={iconLink}>
           <BackIcon />
         </Link>
       </div>
-      <nav aria-label={t('common:booking.steps')}>
-        <ol className="flex gap-1.5 text-base font-medium">
-          {steps.map((one, index) => (
-            <li key={one}>
-              {index < current ? (
-                <Link
-                  to={`/book/${showtimeId}/${one}`}
-                  className={cx(stepClass, 'text-mist hover:text-text')}
-                >
-                  {t(`common:booking.${one}`)}
-                </Link>
-              ) : (
-                <span
-                  aria-current={index === current ? 'step' : undefined}
-                  className={cx(stepClass, index === current ? 'text-action' : 'text-soft')}
-                >
-                  {t(`common:booking.${one}`)}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <div className="flex items-center justify-end">
-        {content && (
+      <StepList step={step} links={links} />
+      <div className="flex min-w-0 items-center justify-end">
+        {content && onOrder && (
           <>
-            <p className="shrink-0 pr-4 pl-3 text-right leading-tight">
-              <span className="block max-w-32 truncate text-[0.9375rem] text-mist lg:max-w-52">
-                {content.summary}
-              </span>
-              <Total content={content} />
-            </p>
-            <NextButton content={content} label={content.label} />
+            <OrderButton
+              content={content}
+              summary={content.summary}
+              onOrder={onOrder}
+              className="max-w-40 pr-3 pl-1 text-right max-md:hidden"
+            />
+            <NextButton content={content} label={content.phoneLabel ?? content.label} />
           </>
         )}
       </div>
@@ -73,7 +56,8 @@ export function BookingBar({ showtimeId, step, back, content }: BookingBarProps)
 }
 
 /** The same on a phone, at the bottom, where a thumb can reach it. */
-export function PhoneBookingBar({ back, content }: Pick<BookingBarProps, 'back' | 'content'>) {
+export function PhoneBookingBar(props: Pick<BookingBarProps, 'back' | 'content' | 'onOrder'>) {
+  const { back, content, onOrder } = props;
   const { t } = useTranslation('booking');
   return (
     <nav
@@ -83,14 +67,15 @@ export function PhoneBookingBar({ back, content }: Pick<BookingBarProps, 'back' 
       <Link to={back.to} aria-label={back.label} className={iconLink}>
         <BackIcon />
       </Link>
-      {content && (
+      {!content && <span className="pr-4">{back.label}</span>}
+      {content && onOrder && (
         <>
-          <p className="min-w-0 flex-1 pr-3 pl-1 leading-tight">
-            <span className="block truncate text-sm text-mist">
-              {content.phoneSummary ?? content.summary}
-            </span>
-            <Total content={content} />
-          </p>
+          <OrderButton
+            content={content}
+            summary={content.phoneSummary ?? content.summary}
+            onOrder={onOrder}
+            className="flex-1 pr-3 pl-1 text-left"
+          />
           <NextButton
             content={content}
             label={content.phoneLabel ?? content.label}
@@ -102,34 +87,33 @@ export function PhoneBookingBar({ back, content }: Pick<BookingBarProps, 'back' 
   );
 }
 
-function Total({ content: { total } }: { content: BookingBarContent }) {
+interface OrderButtonProps {
+  content: BookingBarContent;
+  summary: string;
+  onOrder: () => void;
+  className: string;
+}
+
+/** The total. Pressing it shows the whole order. */
+function OrderButton({ content, summary, onOrder, className }: OrderButtonProps) {
   const { t } = useTranslation('booking');
-  const text = total ? formatMoney(total) : '…';
+  const text = content.quote ? formatMoney(content.quote.total) : '…';
   return (
-    <span className="block overflow-hidden whitespace-nowrap text-[1.1875rem] font-semibold tracking-[-0.02em] tabular-nums">
-      <span className="sr-only">{t('bar.total')} </span>
-      <span key={text} className="animate-letters inline-block">
-        {text}
-      </span>
-    </span>
-  );
-}
-
-function NextButton(props: { content: BookingBarContent; label: string; className?: string }) {
-  const { content, label, className } = props;
-  const { busy = false, dimmed = false, form, onPress } = content;
-  return (
-    <Button
-      type={form ? 'submit' : 'button'}
-      form={form}
-      onClick={onPress}
-      loading={busy}
-      aria-disabled={busy || dimmed || undefined}
-      className={cx('shrink-0 px-5 whitespace-nowrap', dimmed && 'opacity-55', className)}
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onOrder}
+      className={`motion-press group min-h-12 min-w-0 leading-tight ${className}`}
     >
-      {label}
-    </Button>
+      <span className="block truncate text-[0.9375rem] text-mist">{summary}</span>
+      <span className="inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-[1.1875rem] font-semibold tracking-[-0.02em] tabular-nums">
+        <span className="sr-only">{t('bar.total')} </span>
+        <span key={text} className="animate-letters inline-block">
+          {text}
+        </span>
+        <BackIcon width={14} height={14} className="rotate-90 text-mist" />
+      </span>
+      <span className="sr-only">. {t('order.see')}</span>
+    </button>
   );
 }
-
-const stepClass = 'inline-flex min-h-13 items-center px-3 transition-colors';

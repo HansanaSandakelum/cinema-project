@@ -10,3 +10,4 @@ src/mocks/generated/
 .DS_Store
 node_modules
 public/images/hall/
+CLAUDE.md/

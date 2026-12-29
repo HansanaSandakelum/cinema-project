@@ -73,7 +73,6 @@ export function HomePhone({ home, today, reminder }: HomePhoneProps) {
               time={time}
               status={status}
               to={to}
-              state={{ showtimeId: slot.showing?.id }}
               posterKey={slot.id}
               posterUrl={movie.posterUrl}
               selected={selected}

@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { signInFrom } from '@/features/auth';
-import type { Booking } from '@/features/booking';
 import { cx } from '@/shared/lib/cx';
 import { useNow } from '@/shared/lib/useNow';
 import { ErrorState } from '@/shared/ui/ErrorState';
@@ -15,7 +14,6 @@ import type { Member } from '../model/schemas';
 import { sortVisits } from '../model/visits';
 import type { AccountContext } from './accountContext';
 import { AccountTabs } from './AccountTabs';
-import { CancelDialog } from './CancelDialog';
 import { NextVisit } from './NextVisit';
 import { NextVisitPoster } from './NextVisitPoster';
 import { tabOf } from './tabs';
@@ -50,7 +48,6 @@ function AccountReady({ member }: { member: Member }) {
   const bookings = useMyBookings();
   const [picked, setPicked] = useState<string>();
   const box = useRef<HTMLElement>(null);
-  const [cancelling, setCancelling] = useState<Booking>();
 
   const visits = bookings.data && sortVisits(bookings.data, now);
   const shown = visits?.upcoming.find(({ reference }) => reference === picked);
@@ -92,7 +89,6 @@ function AccountReady({ member }: { member: Member }) {
               // The button that was pressed goes away.
               box.current?.focus({ preventScroll: true });
             }}
-            onCancel={setCancelling}
           />
         ) : bookings.error ? (
           <ErrorState
@@ -111,9 +107,6 @@ function AccountReady({ member }: { member: Member }) {
         <AccountTabs />
         <Outlet context={{ member, bookings, visits } satisfies AccountContext} />
       </div>
-      {cancelling && (
-        <CancelDialog booking={cancelling} now={now} onClose={() => setCancelling(undefined)} />
-      )}
     </div>
   );
 }

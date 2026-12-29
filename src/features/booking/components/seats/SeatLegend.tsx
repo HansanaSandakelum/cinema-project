@@ -5,7 +5,7 @@ import { cx } from '@/shared/lib/cx';
 import { formatMoney } from '@/shared/lib/money';
 import { WheelchairIcon } from '@/shared/ui/icons';
 import { allSeats } from '../../model/seatRules';
-import { seatColour } from './SeatButton';
+import { chosenMark, seatColour } from './SeatButton';
 
 /** What the colours mean, with the prices. */
 export function SeatLegend({ map, phone = false }: { map: SeatMap; phone?: boolean }) {
@@ -17,7 +17,9 @@ export function SeatLegend({ map, phone = false }: { map: SeatMap; phone?: boole
           {name}, {formatMoney(price)}
         </Entry>
       ))}
-      <Entry mark={<Seat className="bg-action" />}>{t('seats.legendYours')}</Entry>
+      <Entry mark={<Seat className={cx('bg-action', chosenMark)} />}>
+        {t('seats.legendYours')}
+      </Entry>
       <Entry
         mark={
           phone ? (

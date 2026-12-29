@@ -10,11 +10,11 @@ interface BuyPanelProps {
   open: boolean;
   reminder: Reminder;
   to: string;
-  /** The link to the movie page was followed. */
+  /** A link was followed. */
   onOpen: () => void;
 }
 
-/** One button over the poster. The movie page then has the days and times. */
+/** One button over the poster. It leads to the days and times. */
 export function BuyPanel({ item, open, reminder, to, onOpen }: BuyPanelProps) {
   const { t } = useTranslation('movies');
   const { movie, days } = item;
@@ -44,7 +44,7 @@ export function BuyPanel({ item, open, reminder, to, onOpen }: BuyPanelProps) {
         </>
       ) : (
         <ButtonLink
-          to={to}
+          to={onSale ? `${to}/tickets` : to}
           viewTransition
           onClick={onOpen}
           look={onSale ? 'primary' : 'second'}

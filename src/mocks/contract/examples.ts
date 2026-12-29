@@ -136,14 +136,6 @@ const booking: Example[] = [
     errors: '`NOT_ALLOWED`, `NOT_FOUND`',
   },
   {
-    method: 'POST',
-    path: '/bookings/:reference/cancel',
-    call: '/bookings/{reference}/cancel',
-    headers: { 'X-Booking-Token': '{token}' },
-    note: 'Cancels and refunds, up to [2 hours] before the movie.',
-    errors: '`NOT_ALLOWED`, `NOT_FOUND`',
-  },
-  {
     method: 'DELETE',
     path: '/holds/:id',
     call: '/holds/{hold}',
@@ -359,7 +351,7 @@ const foodInput = {
   name: 'Tea',
   description: 'With milk',
   price: price(30000),
-  category: 'drink',
+  category: 'coffee_tea',
   stock: 50,
   soldAt: 'both',
   onSale: true,

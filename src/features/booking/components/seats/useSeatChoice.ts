@@ -3,7 +3,7 @@ import { site } from '@/config/site';
 import { useLiveSeatMap } from '@/features/showtimes';
 import { pickBestSeats } from '../../model/seatPicking';
 import { tellAboutSeats } from '../../model/seatNotice';
-import { inHallOrder, lostSeats, withOwnSeats } from '../../model/seatRules';
+import { inHallOrder, lostSeats, seatBeside, withOwnSeats } from '../../model/seatRules';
 import { useBookingStore } from '../../model/store';
 import type { BookingFlow } from '../flow/bookingFlow';
 
@@ -51,5 +51,27 @@ export function useSeatChoice(
     tellAboutSeats({ kind: pick.isPremium ? 'premium' : 'best' });
   };
 
-  return { seats, map, chosen, toggle, pickFor };
+  /** One more or one less keeps the other seats where they are, when that is possible. */
+  const setCount = (count: number) => {
+    const beside = map && count === chosen.length + 1 ? seatBeside(map, chosen) : undefined;
+    if (count < chosen.length) {
+      choose(chosen.slice(0, count));
+      tellAboutSeats({ kind: 'hint' });
+    } else if (beside) {
+      choose([...chosen, beside]);
+      tellAboutSeats({ kind: 'hint' });
+    } else pickFor(count);
+  };
+
+  // After a change of time, the same number of seats is found again.
+  const wanted = draft.tickets;
+  useEffect(() => {
+    if (!map || wanted === 0) return;
+    change(showtime.id, { tickets: 0 });
+    pickFor(wanted);
+    // Once, as soon as the map is there.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, wanted]);
+
+  return { seats, map, chosen, toggle, setCount };
 }

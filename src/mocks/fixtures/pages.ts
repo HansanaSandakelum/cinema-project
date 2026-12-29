@@ -39,9 +39,15 @@ export const pages: ContentPage[] = [
     updatedAt,
     sections: [
       {
-        heading: 'Change or cancel',
+        heading: 'All sales are final',
         paragraphs: [
-          'Up to [2 hours] before the movie, from My account. The refund goes back to the card you paid with.',
+          'Tickets cannot be cancelled, changed or refunded after you pay. Please check the movie, day, time and seats first.',
+        ],
+      },
+      {
+        heading: 'If we cancel a showing',
+        paragraphs: [
+          'You get back everything you paid for the booking, the same way you paid. Points you used go back to your account. You do not have to ask for it.',
         ],
       },
     ],

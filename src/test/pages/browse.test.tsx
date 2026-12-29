@@ -77,7 +77,7 @@ test('home: the other pages follow while scrolling, each with a link to its page
   await userEvent.hover(king);
   expect(within(card).getByRole('link', { name: 'Buy ticket' })).toHaveAttribute(
     'href',
-    '/movies/king',
+    '/movies/king/tickets',
   );
   expect(within(card).queryByRole('link', { name: /^Book / })).toBeNull();
   await userEvent.hover(await screen.findByRole('button', { name: 'Birthday month' }, slow));
@@ -135,17 +135,15 @@ test('movies: search and filters live in the address, and no match offers a way 
   expect(screen.getByRole('link', { name: 'King, booking options' })).toBeInTheDocument();
 });
 
-test('movie: choosing a time changes the button of the page', async () => {
+test('movie: one press on a time starts the booking, and the button leads to all times', async () => {
   renderPage('/movies/:slug', moviePage, '/movies/king');
   const times = await screen.findByRole('region', { name: 'Days and times' }, slow);
-  const buttons = await within(times).findAllByRole('button');
-  expect(buttons[0]).toHaveAttribute('aria-pressed', 'true');
-  const banner = screen.getByRole('banner');
-  const before = within(banner).getByRole('link').getAttribute('href');
-  await userEvent.click(buttons[1]!);
-  const link = within(banner).getByRole('link');
-  expect(link.getAttribute('href')).not.toBe(before);
-  expect(link).toHaveTextContent(buttons[1]!.textContent.replace(/\s/g, ' '));
+  const links = await within(times).findAllByRole('link');
+  expect(links[0]).toHaveAttribute('href', expect.stringMatching(/^\/book\/[^/]+\/seats$/));
+  expect(links[0]).toHaveAccessibleName(/^\d+:\d\d\s[ap]m, .+, from Rs/);
+  expect(
+    within(screen.getByRole('banner')).getByRole('link', { name: 'Buy tickets' }),
+  ).toHaveAttribute('href', '/movies/king/tickets');
   expect(screen.queryByRole('button', { name: 'Play the trailer' })).toBeNull();
 });
 

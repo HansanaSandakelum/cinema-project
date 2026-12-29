@@ -42,7 +42,8 @@
   },
   "booking": {
     "steps": "Booking steps",
-    "back": "Back",
+    "stepOf": "Step {{number}} of {{count}}: {{name}}",
+    "time": "Time",
     "seats": "Seats",
     "food": "Food",
     "payment": "Pay"
@@ -63,7 +64,10 @@
     "on": "On",
     "off": "Off"
   },
-  "stepper": { "add": "Add one {{item}}", "remove": "Remove one {{item}}" },
+  "stepper": {
+    "add": "Add one {{item}}",
+    "remove": "Remove one {{item}}"
+  },
   "table": {
     "previous": "Previous",
     "next": "Next",

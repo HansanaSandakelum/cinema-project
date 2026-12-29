@@ -121,35 +121,19 @@ test('tickets: the next visit, past visits and the way to the ticket', async () 
   expect(within(visits).getByText(/, 3 seats$/)).toBeInTheDocument();
 });
 
-test('tickets: cancelling says what happens, gives the seats back, and moves the focus', async () => {
+test('tickets: nobody can cancel here, and money back from the cinema is explained', async () => {
   signedIn();
   const booking = nextBooking(30);
-  open('/account/tickets');
-  await userEvent.click(await screen.findByRole('button', { name: 'Cancel this booking' }, slow));
-  const dialog = await screen.findByRole('dialog', {}, slow);
-  expect(within(dialog).getByText(/goes back to the card you paid with\.$/)).toBeInTheDocument();
-  expect(within(dialog).getByText(/Seats F7 and F8 go back on sale/)).toBeInTheDocument();
-  expect(booking.status).toBe('paid');
-  await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel booking' }));
-  expect(await screen.findByText('Nothing booked', {}, slow)).toBeInTheDocument();
-  expect(booking.status).toBe('cancelled');
-  expect(screen.getByRole('link', { name: /Cancelled$/ })).toHaveAttribute(
-    'href',
-    `/tickets/${booking.reference}`,
-  );
-  await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveFocus());
-}, 15_000);
+  const { unmount } = open('/account/tickets');
+  await screen.findByRole('link', { name: 'Show ticket' }, slow);
+  expect(document.body).not.toHaveTextContent(/cancel/i);
+  unmount();
 
-test('tickets: when it is too late, the dialog says so and the ticket stays', async () => {
-  signedIn();
-  const booking = nextBooking(1);
+  booking.status = 'refunded';
   open('/account/tickets');
-  await userEvent.click(await screen.findByRole('button', { name: 'Cancel this booking' }, slow));
-  await userEvent.click(await screen.findByRole('button', { name: 'Cancel booking' }, slow));
-  expect(await screen.findByText(/^This booking can no longer be cancelled here/)).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'Cancel booking' })).toBeNull();
-  await userEvent.click(screen.getByRole('button', { name: 'Keep my ticket' }));
-  expect(booking.status).toBe('paid');
+  expect(
+    await screen.findByRole('link', { name: /Rs\s[\d,]+ was paid back$/ }, slow),
+  ).toHaveAttribute('href', `/tickets/${booking.reference}`);
 }, 15_000);
 
 test('tickets: a member without bookings is told what will be here', async () => {

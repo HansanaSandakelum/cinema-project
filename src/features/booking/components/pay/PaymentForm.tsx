@@ -13,7 +13,6 @@ import { Checkbox } from '@/shared/ui/Checkbox';
 import { Field } from '@/shared/ui/Field';
 import { FormFailure } from '@/shared/ui/FormFailure';
 import { PageTitle } from '@/shared/ui/PageTitle';
-import { Skeleton } from '@/shared/ui/Skeleton';
 import { useGiveBackSeats, useStartPayment } from '../../api/bookingQueries';
 import { createKeyKeeper, useCheckout } from '../../model/checkout';
 import { contactSchema } from '../../model/schemas';
@@ -22,7 +21,6 @@ import { useBookingBar } from '../flow/barContent';
 import { useBookingFlow } from '../flow/bookingFlow';
 import { useCurrentQuote } from '../flow/useCurrentQuote';
 import { PointsField, PromoField, SignInHint } from './QuoteExtras';
-import { QuoteLines } from './QuoteLines';
 import { QuoteProblem } from './QuoteProblem';
 
 const FORM_ID = 'payment';
@@ -105,8 +103,9 @@ export function PaymentForm({ member }: { member: Member | null }) {
   const summary = input?.food.length ? t('bar.andFood', { seats }) : seats;
   useBookingBar({
     summary,
-    total: quote?.total,
-    label: t('pay.action'),
+    quote,
+    label: quote ? t('pay.action', { total: formatMoney(quote.total) }) : t('pay.actionWaiting'),
+    note: t('finalSale'),
     form: FORM_ID,
     dimmed: Boolean(error),
     busy: isSending || isLeaving || (!isCurrent && !error),
@@ -123,7 +122,7 @@ export function PaymentForm({ member }: { member: Member | null }) {
           const { name, mobile, email } = read();
           useCheckout.setState({ contact: { name, mobile, email } });
         }}
-        className="side-padding relative my-auto grid gap-x-[8vw] gap-y-10 pt-7 pb-[max(9.5rem,min(15.5vw,25vh)+1.5rem)] max-sm:pb-[38vw] lg:grid-cols-2"
+        className="side-padding relative my-auto grid gap-x-[4vw] gap-y-10 pt-7 pb-[max(9.5rem,min(15.5vw,25vh)+1.5rem)] max-sm:pb-[38vw] xl:grid-cols-2"
       >
         <div className="flex flex-col gap-6.5 max-sm:gap-5">
           <PageTitle className="mb-1.5 display text-[clamp(2.75rem,5.6vw,7.25rem)]">
@@ -162,7 +161,7 @@ export function PaymentForm({ member }: { member: Member | null }) {
             <p className="mt-1 text-action">{t('pay.methodsNote')}</p>
           </section>
 
-          {error ? (
+          {error && (
             <QuoteProblem
               error={error}
               onRetry={retry}
@@ -175,10 +174,6 @@ export function PaymentForm({ member }: { member: Member | null }) {
                 </Link>
               }
             />
-          ) : quote ? (
-            <QuoteLines quote={quote} isCurrent={isCurrent} />
-          ) : (
-            <Skeleton className="h-24" />
           )}
           {input && <PromoField input={input} />}
           {!member && <SignInHint showtimeId={showtime.id} />}
@@ -196,6 +191,8 @@ export function PaymentForm({ member }: { member: Member | null }) {
             }
             {...field('agree')}
           />
+          {/* Beside the pay button there is room for this on a wide screen only. */}
+          <p className="font-semibold min-[65rem]:hidden">{t('finalSale')}</p>
           <FormFailure error={failure} />
         </div>
       </form>

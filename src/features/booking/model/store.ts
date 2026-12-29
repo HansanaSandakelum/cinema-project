@@ -10,6 +10,8 @@ const draftSchema = z.object({
   /** Food ID to quantity. */
   food: z.record(z.string(), z.int().positive()),
   pickup: pickupSchema,
+  /** How many seats to look for, after the person moved to another time. */
+  tickets: z.int().min(0).default(0),
   /** The booking that was last sent to the payment page. */
   reference: z.string().nullable(),
 });
@@ -20,6 +22,7 @@ const emptyDraft: Draft = {
   holdId: null,
   food: {},
   pickup: 'before',
+  tickets: 0,
   reference: null,
 };
 
@@ -36,6 +39,8 @@ interface BookingStore extends Saved {
   change: (showtimeId: string, part: Partial<Draft>) => void;
   setFood: (showtimeId: string, id: string, quantity: number) => void;
   sentToPay: (showtimeId: string, booking: { reference: string; accessToken: string }) => void;
+  /** Another time: the food and the number of tickets come along, the seats do not. */
+  moveDraft: (from: string, to: string) => void;
   clear: (showtimeId: string) => void;
 }
 
@@ -74,6 +79,25 @@ export const useBookingStore = create<BookingStore>()(
               'booking/keepToken',
             );
           },
+          moveDraft: (from, to) =>
+            set(
+              ({ drafts: { [from]: old, ...drafts } }) =>
+                old
+                  ? {
+                      drafts: {
+                        ...drafts,
+                        [to]: {
+                          ...emptyDraft,
+                          food: old.food,
+                          pickup: old.pickup,
+                          tickets: old.seatIds.length || old.tickets,
+                        },
+                      },
+                    }
+                  : {},
+              false,
+              'booking/moveDraft',
+            ),
           clear: (showtimeId) =>
             set(
               ({ drafts: { [showtimeId]: _done, ...drafts } }) => ({ drafts }),

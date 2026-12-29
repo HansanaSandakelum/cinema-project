@@ -33,9 +33,11 @@ export function Dialog(props: DialogProps) {
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             // The button that opened it can be gone, for example after cancelling a booking.
-            const target = opener.current?.isConnected
-              ? opener.current
-              : document.querySelector<HTMLElement>('h1[tabindex="-1"]');
+            // One that opened by itself has no button.
+            const target =
+              opener.current?.isConnected && opener.current !== document.body
+                ? opener.current
+                : document.querySelector<HTMLElement>('h1[tabindex="-1"]');
             target?.focus();
           }}
           className={cx(

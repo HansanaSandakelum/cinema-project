@@ -4,7 +4,7 @@ import { PageMeta } from '@/shared/ui/PageTitle';
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton';
 import { PaymentForm } from '../components/pay/PaymentForm';
 
-/** Step 3. Members find their details filled in. Guests can book without an account. */
+/** Step 4. Members find their details filled in. Guests can book without an account. */
 export function PaymentPage() {
   const { t } = useTranslation('booking');
   const me = useMe();

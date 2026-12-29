@@ -9,7 +9,7 @@ import { db, nextId } from '../db/store';
 import type { MockBooking } from '../db/types';
 import { takeForced } from '../force';
 import { layout } from '../fixtures/hall';
-import { settlePayment, toBooking, undoBooking } from '../logic/bookings';
+import { settlePayment, toBooking } from '../logic/bookings';
 import { priceBooking } from '../logic/quote';
 import { busySeats } from '../logic/seats';
 import { MockError } from '../server/MockError';
@@ -17,8 +17,6 @@ import { currentMember, found, route, type Call } from '../server/route';
 
 const MINUTE = 60_000;
 const HOLD_MINUTES = 10;
-/** The real limit is still "[2 hours]". */
-const CANCEL_HOURS = 2;
 
 const findShowtime = (id: string) =>
   found(
@@ -118,22 +116,6 @@ async function createBooking({ body, header }: Call) {
   return created(booking);
 }
 
-function cancelBooking(call: Call) {
-  const booking = findOwnBooking(call);
-  const start = new Date(
-    found(
-      db().showtimes.find(({ id }) => id === booking.showtimeId),
-      'showing',
-    ).startsAt,
-  ).getTime();
-  if (booking.status !== 'paid') throw new MockError('NOT_ALLOWED', 'This booking is not active');
-  if (start - Date.now() < CANCEL_HOURS * 60 * MINUTE) {
-    throw new MockError('NOT_ALLOWED', 'It is too late to cancel this booking');
-  }
-  undoBooking(db(), booking, 'cancelled');
-  return toBooking(db(), booking);
-}
-
 export const bookingHandlers = [
   route('post', '/holds', async ({ body }) => {
     const { showtimeId, seatIds } = await body(holdInputSchema);
@@ -151,7 +133,6 @@ export const bookingHandlers = [
   }),
   route('post', '/bookings', createBooking),
   route('get', '/bookings/:reference', (call) => toBooking(db(), findOwnBooking(call))),
-  route('post', '/bookings/:reference/cancel', cancelBooking),
 
   // Not part of the contract. It stands in for the message a payment provider sends.
   route('post', '/test-payments/:reference/:result', ({ param }) => {

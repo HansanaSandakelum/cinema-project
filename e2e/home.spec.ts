@@ -121,8 +121,8 @@ test('arrows move the row of movies, and a poster offers to buy a ticket', async
   }).toPass({ timeout: 8000 });
   await king.hover({ position: { x: 40, y: 40 } });
   await king.locator('..').getByRole('link', { name: 'Buy ticket' }).click();
-  await expect(page).toHaveURL('/movies/king');
-  await expect(page.getByRole('region', { name: 'Days and times' })).toBeVisible();
+  await expect(page).toHaveURL('/movies/king/tickets');
+  await expect(page.getByRole('list', { name: 'Times' })).toBeVisible();
 });
 
 test.describe('on a phone', () => {

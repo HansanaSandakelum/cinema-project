@@ -9,6 +9,7 @@ import {
   returnPage,
   seatsPage,
   ticketPage,
+  timesPage,
 } from '@/features/booking';
 import { aboutPage, advertisePage, careersPage, creditsPage, policyPage } from '@/features/company';
 import { hallPage } from '@/features/hall';
@@ -87,6 +88,12 @@ const bookingRoutes: RouteObject = {
   ]),
 };
 
+const timesRoute: RouteObject = {
+  path: '/movies/:slug/tickets',
+  lazy: timesPage,
+  errorElement: <RouteError />,
+};
+
 const adminRoutes: RouteObject = {
   path: '/admin',
   lazy: async () => ({ Component: (await import('./layouts/AdminLayout')).AdminLayout }),
@@ -118,6 +125,7 @@ export const router = createBrowserRouter([
     children: [
       siteRoutes,
       signInRoute,
+      timesRoute,
       bookingRoutes,
       adminRoutes,
       ...(env.useMocks ? [testPayment] : []),

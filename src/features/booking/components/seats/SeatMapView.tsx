@@ -25,7 +25,8 @@ export interface SeatMapViewProps {
   rows: SeatMap['rows'];
   chosen: readonly string[];
   onToggle: (id: string) => void;
-  onLook: (id: string) => void;
+  /** The free seat under the mouse or the focus. Undefined for a taken seat, or for none. */
+  onLook: (id: string | undefined) => void;
   phone?: boolean;
 }
 
@@ -49,7 +50,7 @@ export function SeatMapView({ map, rows, chosen, onToggle, onLook, phone }: Seat
 
   const size = phone
     ? 'max(2.75rem, min(2.875rem, calc((100cqw - 4.5rem) / 6)))'
-    : `max(var(--least), min(calc((100cqw - 6rem) / ${rowLength(map)}), calc(51vh / ${rows.length})))`;
+    : `max(var(--least), min(calc((100cqw - 6rem) / ${rowLength(map)}), calc(42vh / ${rows.length})))`;
 
   return (
     <div className="@container w-full overflow-x-auto">
@@ -58,6 +59,8 @@ export function SeatMapView({ map, rows, chosen, onToggle, onLook, phone }: Seat
         role="group"
         aria-label={t('seats.map')}
         onKeyDown={move}
+        onMouseLeave={() => onLook(undefined)}
+        onBlur={() => onLook(undefined)}
         style={{ '--seat': size } as CSSProperties}
         className={cx(
           'mx-auto flex w-max flex-col [--least:1.5rem] pointer-coarse:[--least:2.75rem]',
@@ -117,7 +120,7 @@ export function SeatMapView({ map, rows, chosen, onToggle, onLook, phone }: Seat
                       onToggle={() => onToggle(seat.id)}
                       onLook={() => {
                         setLastFocus(seat.id);
-                        onLook(seat.id);
+                        onLook(seat.status === 'free' ? seat.id : undefined);
                       }}
                     />
                   </span>

@@ -2,7 +2,6 @@ import { expect, test, vi } from 'vitest';
 import { getMe, getMyBookings, getMyPoints, updateMe } from '@/features/account';
 import { requestCode, signOut, verifyCode } from '@/features/auth';
 import {
-  cancelBooking,
   createBooking,
   createHold,
   createQuote,
@@ -130,9 +129,6 @@ test('a guest books, pays and gets a ticket that nobody else can open', async ()
   expect(paid.qrPayload).toContain(reference);
   expect(await seatStatus(seats.showtimeId, seats.seatIds[0]!)).toBe('sold');
   await expect(getBooking(reference)).rejects.toMatchObject({ code: 'NOT_ALLOWED' });
-
-  expect((await cancelBooking(reference, accessToken)).status).toBe('cancelled');
-  expect(await seatStatus(seats.showtimeId, seats.seatIds[0]!)).toBe('free');
 });
 
 test('a failed payment can be tried again while the hold lasts', async () => {

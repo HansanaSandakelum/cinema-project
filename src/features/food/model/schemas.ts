@@ -1,7 +1,16 @@
 import * as z from 'zod';
 import { moneySchema } from '@/shared/lib/money';
 
-export const foodCategorySchema = z.enum(['snack', 'drink', 'combo']);
+/** The tabs of the menu, in the order the website shows them. */
+export const foodCategorySchema = z.enum([
+  'combo',
+  'popcorn',
+  'hot_kitchen',
+  'snack',
+  'cold_drink',
+  'coffee_tea',
+]);
+export type FoodCategory = z.infer<typeof foodCategorySchema>;
 
 export const foodItemSchema = z.object({
   id: z.string(),

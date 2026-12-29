@@ -100,7 +100,6 @@ export function HomeWide({ home, today, reminder }: HomeWideProps) {
                 time={time}
                 name={`${slot.movie.title}, ${time}, ${status}`}
                 to={to}
-                state={{ showtimeId: slot.showing?.id }}
                 posterKey={slot.id}
                 posterUrl={slot.movie.posterUrl}
                 selected={slot.id === current?.id}
@@ -167,7 +166,6 @@ function CurrentMovie({ slot, home, reminder, slide, children }: CurrentMoviePro
         )}
         <ButtonLink
           to={to}
-          state={{ showtimeId: showing?.id }}
           viewTransition
           onClick={() => rememberPoster(slot.id)}
           look="second"

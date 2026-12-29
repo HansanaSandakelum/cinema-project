@@ -139,13 +139,13 @@ test('food at zero stock leaves the website and comes back with new stock', asyn
     name: 'Tea',
     description: '',
     price: rupees(300),
-    category: 'drink',
+    category: 'coffee_tea',
     stock: null,
     soldAt: 'counter',
     onSale: true,
   });
-  expect((await getAdminFood()).items).toHaveLength(7);
-  expect((await getFood()).items).toHaveLength(6);
+  expect((await getAdminFood()).items).toHaveLength(19);
+  expect((await getFood()).items).toHaveLength(18);
 });
 
 test('movies, posters and offers can be added and changed', async () => {

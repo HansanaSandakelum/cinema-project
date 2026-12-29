@@ -162,6 +162,10 @@
       animation-play-state: paused;
     }
   }
+  /* A line that is drawn once, for the step that has just started. */
+  .motion-reveal-line {
+    animation: fill 0.9s var(--ease-out-soft) 0.15s backwards;
+  }
   /* How far down the page you are. */
   .motion-progress {
     transform: scaleX(0);

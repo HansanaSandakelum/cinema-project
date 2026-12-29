@@ -20,9 +20,9 @@ test('a strip opens its movie with that time chosen, and back returns to the sam
   await strip.click();
   await expect(page).toHaveURL(/\/movies\/[\w-]+$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title ?? '');
-  await expect(page.getByRole('banner').getByRole('link', { name: /^Book / })).toContainText(
-    time ?? '',
-  );
+  await expect(
+    page.getByRole('region', { name: 'Days and times' }).getByRole('link', { name: time }).first(),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(title ?? '');
   await page.getByRole('link', { name: 'Close' }).click();

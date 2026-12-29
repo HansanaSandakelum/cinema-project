@@ -104,6 +104,7 @@ export function TicketView({ booking, qrPayload }: { booking: Booking; qrPayload
         </div>
       </div>
       <p className="motion-seen mt-6 max-w-[28em]">{t('ticket.show')}</p>
+      <p className="motion-seen mt-2 max-w-[28em] text-mist">{t('finalSale')}</p>
       <div className="motion-seen mt-5 flex flex-wrap gap-2.5 max-sm:justify-center">
         <Button look="second" onClick={() => void download()}>
           {t('ticket.download')}

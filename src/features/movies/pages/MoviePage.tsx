@@ -1,10 +1,9 @@
 import '../text';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { canBook, upcomingByDay, useWeekOfShowtimes } from '@/features/showtimes';
 import { ApiError } from '@/shared/api/errors';
-import { formatDayMonth, formatWeekday, formatTime, toCinemaDate } from '@/shared/lib/dates';
+import { formatDayMonth, toCinemaDate } from '@/shared/lib/dates';
 import { useNow } from '@/shared/lib/useNow';
 import { ButtonLink } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
@@ -52,23 +51,17 @@ export function MoviePage() {
   );
 }
 
-/** The showing that was chosen on the page before this one, if any. */
-const cameFrom = (state: unknown) =>
-  (state as { showtimeId?: string } | null)?.showtimeId ?? undefined;
-
 function MovieReady({ movie }: { movie: Movie }) {
   const { t } = useTranslation('movies');
   const now = useNow(30_000);
   const today = toCinemaDate(new Date(now));
   const week = useWeekOfShowtimes(today);
-  const [picked, setPicked] = useState(cameFrom(useLocation().state));
   const reminder = useReminder();
   const isSoon = movie.status === 'coming_soon';
 
   const showings = (week.data ?? []).filter(({ movieId }) => movieId === movie.id);
   const days = upcomingByDay(showings, now);
-  const bookable = days.flatMap((day) => day.showings).filter((one) => canBook(one, now));
-  const selected = bookable.find(({ id }) => id === picked) ?? bookable[0];
+  const isOnSale = days.some((day) => day.showings.some((one) => canBook(one, now)));
 
   usePageAction(
     isSoon
@@ -76,16 +69,10 @@ function MovieReady({ movie }: { movie: Movie }) {
           label: reminder.label(movie),
           onPress: reminder.isSet(movie) ? undefined : () => reminder.ask(movie),
         }
-      : selected
-        ? { label: bookLabel(selected.startsAt), to: `/book/${selected.id}/seats` }
+      : isOnSale
+        ? { label: t('movie.buy'), to: `/movies/${movie.slug}/tickets` }
         : null,
   );
-
-  function bookLabel(startsAt: string) {
-    const date = toCinemaDate(startsAt);
-    const time = formatTime(startsAt);
-    return date === today ? t('book', { time }) : t('bookOn', { day: formatWeekday(date), time });
-  }
 
   return (
     <article className="relative -mt-(--top) flex min-h-[max(100dvh,42.5rem)] flex-col pt-(--top)">
@@ -120,13 +107,7 @@ function MovieReady({ movie }: { movie: Movie }) {
         {!isSoon && (
           <div className="motion-seen mt-6.5 sm:pr-28">
             {week.data ? (
-              <MovieTimes
-                days={days}
-                today={today}
-                now={now}
-                selected={selected}
-                onSelect={setPicked}
-              />
+              <MovieTimes days={days} today={today} now={now} />
             ) : week.isError ? (
               <ErrorState
                 error={week.error}

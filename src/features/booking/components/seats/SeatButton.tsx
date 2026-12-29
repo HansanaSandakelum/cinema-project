@@ -19,6 +19,9 @@ export function useSeatKind(map: SeatMap) {
 export const seatColour = (type: Seat['type']) =>
   type === 'premium' ? 'bg-highlight text-ink' : 'bg-seat text-text';
 
+/** A white edge and a glow, so that the own seats are found at once, also without colour. */
+export const chosenMark = 'ring-2 ring-text shadow-[0_0_1.75rem_0.25rem] shadow-action/55';
+
 interface SeatButtonProps {
   seat: Seat;
   label: string;
@@ -46,7 +49,11 @@ export function SeatButton(props: SeatButtonProps) {
       onClick={isTaken ? undefined : onToggle}
       onMouseEnter={onLook}
       onFocus={onLook}
-      className={cx('block size-(--seat) shrink-0', isTaken && 'cursor-default!')}
+      className={cx(
+        'block size-(--seat) shrink-0',
+        isChosen && 'relative z-1',
+        isTaken && 'cursor-default!',
+      )}
     >
       <span
         className={cx(
@@ -55,7 +62,7 @@ export function SeatButton(props: SeatButtonProps) {
           isTaken
             ? cx('text-transparent', small ? 'scale-[.13] rounded-full bg-line-strong' : 'bg-taken')
             : isChosen
-              ? 'motion-pop bg-action text-ink'
+              ? cx('motion-pop bg-action text-ink', chosenMark)
               : cx(seatColour(seat.type), !small && 'hover:scale-112'),
         )}
       >

@@ -5,8 +5,6 @@ import {
   useQueryClient,
   type QueryKey,
 } from '@tanstack/react-query';
-import { bookingKeys, cancelBooking } from '@/features/booking';
-import { showtimeKeys } from '@/features/showtimes';
 import { ApiError } from '@/shared/api/errors';
 import type { List } from '@/shared/api/list';
 import { getMe, getMyBookings, getMyPoints, updateMe } from './accountApi';
@@ -62,19 +60,6 @@ export function useUpdateMe() {
     onSuccess: (member) => client.setQueryData(accountKeys.me, member),
     onError: (error) => {
       if (isSignedOut(error)) changeMember(client, null);
-    },
-  });
-}
-
-/** Cancels a booking of the member. Seats, points and tickets are then read again. */
-export function useCancelBooking() {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (reference: string) => cancelBooking(reference),
-    onSuccess: (booking) => {
-      client.setQueryData(bookingKeys.detail(booking.reference), booking);
-      void client.invalidateQueries({ queryKey: showtimeKeys.all });
-      return client.invalidateQueries({ queryKey: accountKeys.all });
     },
   });
 }

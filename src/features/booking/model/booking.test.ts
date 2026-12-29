@@ -1,11 +1,13 @@
 import { expect, test } from 'vitest';
+import type { FoodItem } from '@/features/food';
 import type { SeatMap } from '@/features/showtimes';
 import { rupees } from '@/shared/lib/money';
 import { toCalendarFile } from './calendar';
 import { createKeyKeeper } from './checkout';
 import { hallParts, neighbour, placeInHall, rowLength } from './hallShape';
 import { pickBestSeats } from './seatPicking';
-import { lonelySeats, lostSeats, seatsTotal, withOwnSeats } from './seatRules';
+import { draftQuote, lonelySeats, lostSeats, seatBeside, withOwnSeats } from './seatRules';
+import { useBookingStore } from './store';
 
 /**
  * One text for each row, front row first: "." free, "x" sold, "h" held, "w" wheelchair, "|" aisle.
@@ -92,7 +94,59 @@ test('a single seat left between chosen and taken seats is found', () => {
 test('own held seats stay free, and seats that others took are lost', () => {
   const map = withOwnSeats(hall({ A: 'hh.x' }), ['A1']);
   expect(lostSeats(map, ['A1', 'A2', 'A3', 'A4', 'Z9'])).toEqual(['A2', 'A4', 'Z9']);
-  expect(seatsTotal(hall({ A: '..', B: '..' }, 'B'), ['A1', 'B2'])).toEqual(rupees(3000));
+});
+
+test('best seats: nine and ten people sit in one row, across an aisle', () => {
+  const map = hall({ A: empty, B: empty, C: empty });
+  for (const count of [9, 10]) {
+    const seats = pick(map, count)!;
+    expect(seats).toHaveLength(count);
+    expect(new Set(seats.map((id) => id[0])).size).toBe(1);
+  }
+});
+
+test('the order before a hold reads like the one of the server', () => {
+  const popcorn = { id: 'popcorn', name: 'Popcorn', price: rupees(850) } as FoodItem;
+  const map = hall({ A: '..', B: '..' }, 'B');
+  expect(draftQuote(map, ['A1', 'A2', 'B2'], { popcorn: 2 }, [popcorn])).toEqual({
+    lines: [
+      { label: 'Standard, A1, A2', amount: rupees(2400) },
+      { label: 'Premium, B2', amount: rupees(1800) },
+      { label: '2 × Popcorn', amount: rupees(1700) },
+    ],
+    pointsUsed: 0,
+    total: rupees(5900),
+    pointsEarned: 0,
+  });
+  expect(draftQuote(map, [], {}, []).total).toEqual(rupees(0));
+});
+
+test('one more ticket takes the free seat beside the others, and never crosses an aisle', () => {
+  expect(seatBeside(hall({ A: '.....' }), ['A2', 'A3'])).toBe('A4');
+  expect(seatBeside(hall({ A: '...x.' }), ['A2', 'A3'])).toBe('A1');
+  expect(seatBeside(hall({ A: 'x.|.' }), ['A2'])).toBeUndefined();
+  expect(seatBeside(hall({ A: 'w.x' }), ['A2'])).toBeUndefined();
+  expect(seatBeside(hall({ A: '...' }), [])).toBeUndefined();
+});
+
+test('another time keeps the food and the number of tickets, but not the seats', () => {
+  const { change, moveDraft } = useBookingStore.getState();
+  useBookingStore.setState({ drafts: {} });
+  change('old', { seatIds: ['F7', 'F8'], holdId: 'h1', food: { popcorn: 2 }, pickup: 'interval' });
+  moveDraft('old', 'new');
+  expect(useBookingStore.getState().drafts).toEqual({
+    new: {
+      seatIds: [],
+      holdId: null,
+      food: { popcorn: 2 },
+      pickup: 'interval',
+      tickets: 2,
+      reference: null,
+    },
+  });
+  // Pressing Back and choosing again must not empty the new booking.
+  moveDraft('old', 'new');
+  expect(useBookingStore.getState().drafts.new?.tickets).toBe(2);
 });
 
 test('the hall is cut at its aisles, whatever its shape', () => {

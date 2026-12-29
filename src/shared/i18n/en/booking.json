@@ -37,11 +37,10 @@
     "short": "{{movie}}, {{time}}",
     "screen": "Screen",
     "map": "Seats, front row first. Use the arrow keys to move between seats.",
-    "next": "Add food",
-    "people": "How many people?",
-    "hint": "We find the best seats together for you.",
-    "best": "These are the best seats together.",
-    "premium": "Best seats together are in Premium.",
+    "next": "Continue to food",
+    "hint": "Press a seat to take it or to give it back.",
+    "best": "These are the best seats together. Press the map to change them.",
+    "premium": "The best seats together are in Premium. Press the map to change them.",
     "noneTogether_one": "No free seats. Please choose another time.",
     "noneTogether_other": "No {{count}} seats together. Please choose on the map.",
     "limit": "You can book up to {{max}} seats at a time.",
@@ -51,9 +50,6 @@
     "still_other": "{{seats}} are still yours.",
     "lonely_one": "Seat {{seats}} would be left on its own. If you can, move one seat along.",
     "lonely_other": "Seats {{seats}} would be left on their own. If you can, move one seat along.",
-    "yours": "Your seats",
-    "noneYet": "No seats yet. Choose on the map.",
-    "remove": "Remove seat {{seat}}",
     "seat": "Row {{row}} seat {{number}}, {{kind}}",
     "kindFree": "{{type}}, {{price}}",
     "kindAccessible": "wheelchair space, {{type}}, {{price}}",
@@ -64,7 +60,13 @@
     "view": "View from {{seat}}",
     "viewNote": "A drawing to show how large the screen looks.",
     "parts": "Part of the hall",
-    "part": { "left": "Left", "centre": "Centre", "right": "Right", "other": "Part {{number}}" }
+    "part": {
+      "left": "Left",
+      "centre": "Centre",
+      "right": "Right",
+      "other": "Part {{number}}"
+    },
+    "nextShort": "Continue"
   },
   "food": {
     "meta": "Add food and drinks",
@@ -73,11 +75,25 @@
     "before": "Before the movie, from {{time}}",
     "interval": "At the interval",
     "skip": "Skip food",
-    "next": "Continue to pay",
+    "next": "Continue to payment",
     "nextShort": "Continue",
     "empty": "There is no food to order right now. You can carry on without it.",
     "gone": "{{item}} has just sold out. Take it off to carry on.",
-    "limit": "You can order up to {{max}} of each."
+    "limit": "You can order up to {{max}} of each.",
+    "groups": "Kind of food",
+    "all": "All",
+    "group": {
+      "combo": "Combos",
+      "popcorn": "Popcorn",
+      "hot_kitchen": "Hot kitchen",
+      "snack": "Snacks",
+      "cold_drink": "Cold drinks",
+      "coffee_tea": "Coffee and tea"
+    },
+    "search": "Search food and drinks",
+    "none": "Nothing matches your search",
+    "showAll": "Show all food",
+    "beforeShort": "Before, {{time}}"
   },
   "pay": {
     "meta": "Payment",
@@ -86,7 +102,6 @@
     "email": "Email for your tickets",
     "methods": "You can pay with",
     "methodsNote": "You pay on the payment provider’s own page. We never see your card.",
-    "order": "Your order",
     "discount": "Discount",
     "points": "{{count}} points used",
     "earn": "You earn {{count}} points with this booking.",
@@ -98,9 +113,10 @@
     "pointsHint": "You have {{count}} points. 1 point is worth Rs 1.",
     "signIn": "Member? <1>Sign in</1> to use your points and earn more.",
     "pointsNumber": "Enter a whole number, 0 or more.",
-    "agree": "I agree to the <1>terms</1> and <3>refund policy</3>",
-    "action": "Pay now",
-    "changeFood": "Change your food"
+    "agree": "I agree to the <1>terms</1> and the <3>refund policy</3>. I know that all sales are final and that tickets cannot be cancelled, changed or refunded.",
+    "action": "Pay {{total}}",
+    "changeFood": "Change your food",
+    "actionWaiting": "Pay"
   },
   "return": {
     "meta": "Your payment",
@@ -140,8 +156,48 @@
     "lockedText": "Open the ticket in your email or SMS instead. If you cannot find it, contact us and give the reference {{reference}}.",
     "contact": "Contact us",
     "notPaid": "You have not paid for this booking, so there is no ticket.",
-    "cancelled": "This booking was cancelled",
+    "cancelled": "The cinema cancelled this showing",
     "refunded": "This booking was refunded",
-    "endedText": "The ticket can no longer be used."
+    "endedText": "This ticket can no longer be used. If you used points, they are back in your account.",
+    "money": {
+      "cancelled": "{{total}} is on its way back to you, the same way you paid.",
+      "refunded": "{{total}} was paid back, the same way you paid."
+    },
+    "which": "{{movie}}, {{date}}, {{time}}",
+    "call": "Questions? Call us on {{hotline}}."
+  },
+  "finalSale": "All sales are final. Tickets cannot be cancelled, changed or refunded.",
+  "order": {
+    "title": "Your order",
+    "see": "See your order",
+    "time": "Time",
+    "seats": "Seats",
+    "food": "Food",
+    "none": "None yet",
+    "change": "Change",
+    "add": "Add",
+    "prices": "Prices"
+  },
+  "times": {
+    "meta": "Pick a time",
+    "title": "Pick a time",
+    "days": "Day",
+    "list": "Times",
+    "none": "No showings on this day. Pick another day.",
+    "noneAtAll": "There are no showings in the next seven days.",
+    "soon": "Tickets are not on sale yet",
+    "soonText": "This movie comes to our hall on {{date}}.",
+    "missing": "This movie is not here",
+    "missingText": "It may have left the cinema.",
+    "from": "From {{price}}",
+    "yours": "Your time now",
+    "changing": "You keep your food and the number of tickets. You pick new seats for the new time."
+  },
+  "tickets": {
+    "title": "How many tickets?",
+    "item": "ticket",
+    "most": "Up to {{max}} in one booking. We find the best seats together for you.",
+    "action": "Choose seats",
+    "label": "Tickets"
   }
 }

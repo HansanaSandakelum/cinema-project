@@ -48,7 +48,7 @@ export function DevPanel() {
       <button
         type="button"
         onClick={openPanel}
-        className="motion-press fixed right-3 bottom-24 z-40 min-h-11 rounded-chip bg-strip px-3 text-[0.9375rem] font-semibold text-mist ring-1 ring-line hover:text-text sm:bottom-3"
+        className="motion-press fixed right-3 bottom-24 z-40 min-h-11 rounded-chip bg-strip px-3 text-[0.9375rem] font-semibold text-mist ring-1 ring-line hover:text-text sm:right-auto sm:bottom-3 sm:left-18"
       >
         {t('panel.open')}
         {forced !== 'none' && <span className="text-action">: {t(`panel.${forced}`)}</span>}

@@ -1,15 +1,18 @@
 import { createContext, use, useEffect, useRef } from 'react';
-import type { Money } from '@/shared/lib/money';
+import type { Quote } from '../../model/schemas';
 
-/** What a step puts in the booking bar: the choice so far, the total and the next button. */
+/** What a step puts in the booking bar and the order: the choice, its price and the next button. */
 export interface BookingBarContent {
   summary: string;
   /** The phone has room for a count only. */
   phoneSummary?: string;
-  /** Undefined while the server works it out. */
-  total: Money | undefined;
+  /** The lines and the total. Undefined while the server works them out. */
+  quote: Quote | undefined;
   label: string;
+  /** Shorter, for the bars. The order has room for the whole label. */
   phoneLabel?: string;
+  /** What to know before pressing the button. */
+  note?: string;
   /** Presses still arrive while it is dimmed, so that the page can say what is missing. */
   dimmed?: boolean;
   busy?: boolean;
@@ -35,7 +38,7 @@ export function useBookingBar(content: BookingBarContent) {
   useEffect(() => {
     setBar?.({
       ...(JSON.parse(text) as Omit<BookingBarContent, 'onPress'>),
-      total: (JSON.parse(text) as Partial<BookingBarContent>).total,
+      quote: (JSON.parse(text) as Partial<BookingBarContent>).quote,
       ...(canPress && { onPress: () => press.current?.() }),
     });
   }, [text, canPress, setBar]);

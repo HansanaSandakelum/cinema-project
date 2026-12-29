@@ -6,6 +6,7 @@ const pages = [
   '/?date=soon',
   '/movies',
   '/movies/king',
+  '/movies/king/tickets',
   '/movies/narnia-the-magicians-nephew',
   '/movies/nothing',
   '/hall',

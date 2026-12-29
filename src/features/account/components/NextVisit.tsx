@@ -10,11 +10,10 @@ interface NextVisitProps {
   others: Booking[];
   now: number;
   onPick: (reference: string) => void;
-  onCancel: (booking: Booking) => void;
 }
 
 /** When the next movie starts, very large, with seats and food. */
-export function NextVisit({ booking, others, now, onPick, onCancel }: NextVisitProps) {
+export function NextVisit({ booking, others, now, onPick }: NextVisitProps) {
   const { t } = useTranslation('account');
   const dayText = useDayText();
   if (!booking) {
@@ -46,15 +45,6 @@ export function NextVisit({ booking, others, now, onPick, onCancel }: NextVisitP
       <p className="motion-seen text-mist">
         {t('next.seats', { count: seatIds.length, seats: listOf(seatIds) })} {foodText}
       </p>
-      {Date.parse(showtime.startsAt) > now && (
-        <button
-          type="button"
-          onClick={() => onCancel(booking)}
-          className="motion-press inline-flex min-h-11 items-center underline underline-offset-4 hover:text-action"
-        >
-          {t('next.cancel')}
-        </button>
-      )}
       {others.length > 0 && (
         <div className="mt-3 w-full">
           <h2 className="text-soft">{t('next.others')}</h2>

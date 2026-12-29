@@ -20,28 +20,30 @@ for (const [name, width, height] of [
   ['desktop', 1440, 900],
   ['phone', 390, 844],
 ] as const) {
-  test(`${name}: a member signs in while paying, uses points, and cancels`, async ({ page }) => {
+  test(`${name}: a member signs in while paying, and is told when the cinema cancels`, async ({
+    page,
+  }) => {
     test.slow();
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
     await page.setViewportSize({ width, height });
-    const bar =
-      width < 640
-        ? page.getByRole('navigation', { name: 'Booking', exact: true })
-        : page.getByRole('banner');
+    const next = page
+      .getByRole('button', { name: /^(Continue|Skip|Pay Rs)/ })
+      .filter({ visible: true });
 
     await page.goto(`/?date=${tomorrow}`);
     await page
       .getByRole('link', { name: /^Book \d/ })
       .first()
       .click();
-    await page
-      .getByRole('group', { name: 'How many people?' })
-      .getByRole('button', { name: '2', exact: true })
-      .click();
+    const ask = page.getByRole('dialog', { name: 'How many tickets?' });
+    await ask.getByRole('button', { name: 'Add one ticket' }).click();
+    await ask.getByRole('button', { name: 'Choose seats' }).click();
     await expect(page.locator('[data-seat][aria-pressed="true"]')).toHaveCount(2);
-    await bar.getByRole('button', { name: 'Add food', exact: true }).click();
-    await page.getByRole('button', { name: /^(Continue|Skip)/ }).click();
+    const showtime = /book\/([^/]+)/.exec(page.url())?.[1] ?? '';
+    await next.click();
+    await expect(page).toHaveURL(/\/food$/);
+    await next.click();
     await expect(page.getByRole('heading', { name: 'Who’s coming?' })).toBeVisible();
     const payment = page.url();
     await expect(page.getByLabel('Points to use')).toHaveCount(0);
@@ -51,11 +53,13 @@ for (const [name, width, height] of [
     // Back at the same step, with the same seats and the details of the member.
     await expect(page).toHaveURL(payment);
     await expect(page.getByLabel('Full name')).toHaveValue('Nadeesha P.');
+    const before = (await next.textContent()) ?? '';
     await page.getByLabel('Points to use').fill('200');
     await page.getByLabel('Points to use').press('Enter');
-    await expect(page.getByText('200 points used')).toBeVisible();
+    await expect(next).not.toHaveText(before);
+    await expect(next).toHaveText(/^Pay Rs/);
     await page.getByRole('checkbox', { name: /I agree/ }).check();
-    await bar.getByRole('button', { name: 'Pay now', exact: true }).click();
+    await next.click();
     await page.getByRole('button', { name: 'Pay', exact: true }).click();
     await expect(page.getByRole('heading', { name: /^See you at/ })).toBeVisible();
 
@@ -70,22 +74,21 @@ for (const [name, width, height] of [
     await expect(page.getByText('−200', { exact: true })).toBeVisible();
 
     await page.getByRole('link', { name: 'Past visits' }).click();
-    const next = page.getByRole('region', { name: 'Your next visit' });
-    // Tonight's sample booking comes first, unless it is already over.
-    const other = next.getByRole('button', { name: /^Tomorrow, / });
-    await expect(next.getByText(/Tomorrow, /).first()).toBeVisible();
-    if (await other.count()) {
-      await other.click();
-      await expect(next).toBeFocused();
-    }
-    await expect(next.getByText(/^Tomorrow, /).first()).toBeVisible();
-    await next.getByRole('button', { name: 'Cancel this booking' }).click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toContainText('Tomorrow at');
-    await dialog.getByRole('button', { name: 'Cancel booking' }).click();
-    await expect(dialog).toBeHidden();
-    await expect(page.locator('h1')).toBeFocused();
-    await expect(page.getByRole('link', { name: /Cancelled$/ })).toBeVisible();
+    const visit = page.getByRole('region', { name: 'Your next visit' });
+    await expect(visit.getByText(/Tomorrow, /).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /cancel/i })).toHaveCount(0);
+
+    // The staff removes the showing.
+    const status = await page.evaluate(
+      async (id) => (await fetch(`/api/v1/admin/showtimes/${id}`, { method: 'DELETE' })).status,
+      showtime,
+    );
+    expect(status).toBe(200);
+    await page.goto('/account/tickets');
+    await page.getByRole('link', { name: /Rs\s[\d,]+ was paid back$/ }).click();
+    await expect(page.getByRole('heading', { name: 'This booking was refunded' })).toBeVisible();
+    await expect(page.getByText(/was paid back, the same way you paid/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'See other times' })).toBeVisible();
     expect(await points()).toBe(640);
     expect(problems).toEqual([]);
   });

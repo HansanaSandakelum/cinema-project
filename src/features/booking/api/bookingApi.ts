@@ -43,10 +43,3 @@ export const getBooking = (reference: string, accessToken?: string, signal?: Abo
     schema: bookingSchema,
     signal,
   });
-
-export const cancelBooking = (reference: string, accessToken?: string) =>
-  apiRequest(`${bookingPath(reference)}/cancel`, {
-    method: 'POST',
-    headers: tokenHeader(accessToken),
-    schema: bookingSchema,
-  });

@@ -44,7 +44,6 @@
     "seeDay": "See {{day}}"
   },
   "book": "Book {{time}}",
-  "bookOn": "Book {{day}} {{time}}",
   "bookName": "Book {{title}}, {{day}}, {{time}}, {{status}}",
   "details": "Details",
   "inHall": "In our hall from {{date}}",
@@ -83,6 +82,8 @@
     "inCinemas": "In cinemas {{date}}",
     "noTimes": "There are no showings in the next seven days.",
     "missing": "This movie is not here",
-    "missingText": "It may have left the cinema."
+    "missingText": "It may have left the cinema.",
+    "buy": "Buy tickets",
+    "pressTime": "Press a time to choose your seats."
   }
 }

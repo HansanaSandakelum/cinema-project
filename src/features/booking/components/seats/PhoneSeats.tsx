@@ -1,27 +1,16 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Movie } from '@/features/movies';
-import type { SeatMap } from '@/features/showtimes';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { WordTabs } from '@/shared/ui/WordTabs';
 import { hallParts } from '../../model/hallShape';
-import { PeoplePicker } from './PeoplePicker';
 import { SeatLegend } from './SeatLegend';
 import { SeatMapView } from './SeatMapView';
-
-interface PhoneSeatsProps {
-  map: SeatMap;
-  movie: Movie;
-  time: string;
-  chosen: readonly string[];
-  onToggle: (id: string) => void;
-  onPick: (count: number) => void;
-  message: ReactNode;
-}
+import { TicketCount } from './TicketCount';
+import type { SeatsViewProps } from './WideSeats';
 
 /** Seats on a phone: one part of the hall at a time, large enough for a thumb. */
-export function PhoneSeats(props: PhoneSeatsProps) {
-  const { map, movie, time, chosen, onToggle, onPick, message } = props;
+export function PhoneSeats(props: SeatsViewProps) {
+  const { map, movie, when, chosen, onToggle, onCount, message } = props;
   const { t } = useTranslation('booking');
   const parts = hallParts(map);
   const [picked, setPicked] = useState<number>();
@@ -36,12 +25,14 @@ export function PhoneSeats(props: PhoneSeatsProps) {
   return (
     <div className="flex flex-1 flex-col gap-3 px-4.5 pt-4 pb-6">
       <PageTitle className="sr-only">{t('seats.title')}</PageTitle>
-      <p className="text-center text-base">{t('seats.short', { movie: movie.title, time })}</p>
-      <PeoplePicker
+      <p className="text-center text-base">
+        {t('seats.short', { movie: movie.title, time: t('seats.when', when) })}
+      </p>
+      <TicketCount
         count={chosen.length}
-        onPick={(count) => {
+        onChange={(count) => {
           setPicked(undefined);
-          onPick(count);
+          onCount(count);
         }}
       />
       {message}

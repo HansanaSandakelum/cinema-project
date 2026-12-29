@@ -2,7 +2,10 @@ import '../text';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
+import { site } from '@/config/site';
 import { ApiError } from '@/shared/api/errors';
+import { formatDayMonth, formatTime, formatWeekday, toCinemaDate } from '@/shared/lib/dates';
+import { formatMoney } from '@/shared/lib/money';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { PageMeta } from '@/shared/ui/PageTitle';
@@ -10,6 +13,7 @@ import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton';
 import { useBooking } from '../api/bookingQueries';
 import { StopScreen } from '../components/flow/StopScreen';
 import { TicketView } from '../components/ticket/TicketView';
+import type { Booking } from '../model/schemas';
 import { useBookingStore } from '../model/store';
 
 /** One booking. The API opens it for its owner only. */
@@ -38,8 +42,7 @@ export function TicketPage() {
     <div className="flex min-h-[calc(100dvh-var(--top))] flex-col">
       {data ? (
         <NoTicket
-          status={data.status}
-          reference={reference}
+          booking={data}
           onCheck={() => void booking.refetch()}
           isChecking={booking.isFetching}
         />
@@ -74,14 +77,14 @@ export function TicketPage() {
 }
 
 interface NoTicketProps {
-  status: 'pending' | 'paid' | 'failed' | 'cancelled' | 'refunded';
-  reference: string;
+  booking: Booking;
   onCheck: () => void;
   isChecking: boolean;
 }
 
 /** Bookings that have no code to show at the door. */
-function NoTicket({ status, reference, onCheck, isChecking }: NoTicketProps) {
+function NoTicket({ booking, onCheck, isChecking }: NoTicketProps) {
+  const { status, reference, movie, showtime, total } = booking;
   const { t } = useTranslation(['booking', 'common']);
   const movies = (
     <ButtonLink to="/movies" size="large">
@@ -99,10 +102,27 @@ function NoTicket({ status, reference, onCheck, isChecking }: NoTicketProps) {
     );
   }
   if (status === 'cancelled' || status === 'refunded') {
+    const date = toCinemaDate(showtime.startsAt);
     return (
-      <StopScreen title={t(`ticket.${status}`)} actions={movies}>
+      <StopScreen
+        title={t(`ticket.${status}`)}
+        actions={
+          <ButtonLink to={`/movies/${movie.slug}/tickets`} size="large">
+            {t('closed.action')}
+          </ButtonLink>
+        }
+      >
+        <p className="text-text">
+          {t('ticket.which', {
+            movie: movie.title,
+            date: `${formatWeekday(date)} ${formatDayMonth(date)}`,
+            time: formatTime(showtime.startsAt),
+          })}
+        </p>
+        {total.amount > 0 && <p>{t(`ticket.money.${status}`, { total: formatMoney(total) })}</p>}
         <p>{t('ticket.endedText')}</p>
         {referenceLine}
+        <p>{t('ticket.call', { hotline: site.hotline })}</p>
       </StopScreen>
     );
   }

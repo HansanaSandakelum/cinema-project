@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/shared/lib/cx';
 import { formatMoney, rupees, type Money } from '@/shared/lib/money';
+import { RollingNumber } from '@/shared/ui/RollingNumber';
 import type { Quote } from '../../model/schemas';
 
 const taken = ({ amount, currency }: Money): Money => ({ amount: -amount, currency });
 
-/** The server's lines, one for each part of the price. */
+/** One line for each part of the price, and the total. */
 export function QuoteLines({ quote, isCurrent }: { quote: Quote; isCurrent: boolean }) {
   const { t } = useTranslation('booking');
   const { lines, discount, pointsUsed, total, pointsEarned } = quote;
@@ -18,16 +19,19 @@ export function QuoteLines({ quote, isCurrent }: { quote: Quote; isCurrent: bool
   ];
   return (
     <div className={cx('transition-opacity', !isCurrent && 'opacity-60')}>
-      <dl aria-label={t('pay.order')}>
+      <dl aria-label={t('order.prices')}>
         {rows.map(({ label, amount }) => (
-          <div key={label} className="flex justify-between gap-4 py-1.5">
+          <div key={label} className="motion-seen flex justify-between gap-4 py-1.5">
             <dt>{label}</dt>
             <dd className="whitespace-nowrap tabular-nums">{formatMoney(amount)}</dd>
           </div>
         ))}
-        <div className="flex justify-between gap-4 py-1.5 font-semibold">
+        <div className="mt-1.5 flex items-baseline justify-between gap-4 font-semibold">
           <dt>{t('bar.total')}</dt>
-          <dd className="whitespace-nowrap tabular-nums">{formatMoney(total)}</dd>
+          <dd className="text-[1.75rem] tracking-[-0.03em] whitespace-nowrap">
+            <span className="sr-only">{formatMoney(total)}</span>
+            <RollingNumber text={formatMoney(total)} />
+          </dd>
         </div>
       </dl>
       {pointsEarned > 0 && (

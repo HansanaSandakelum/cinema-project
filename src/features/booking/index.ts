@@ -1,5 +1,4 @@
 export {
-  cancelBooking,
   createBooking,
   createHold,
   createQuote,
@@ -36,6 +35,7 @@ export const forgetBookings = async () => (await import('./model/forget')).forge
 export const bookingLayout = async () => ({
   Component: (await import('./components/flow/BookingLayout')).BookingLayout,
 });
+export const timesPage = async () => ({ Component: (await import('./pages/TimesPage')).TimesPage });
 export const seatsPage = async () => ({ Component: (await import('./pages/SeatsPage')).SeatsPage });
 export const foodPage = async () => ({ Component: (await import('./pages/FoodPage')).FoodPage });
 export const paymentPage = async () => ({

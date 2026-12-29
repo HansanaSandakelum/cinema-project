@@ -54,6 +54,22 @@ export function useReserveSeats(showtimeId: string) {
   });
 }
 
+/** Moves the choices to another showing, and gives the seats of the old one back. */
+export function useMoveBooking() {
+  const client = useQueryClient();
+  const moveDraft = useBookingStore((store) => store.moveDraft);
+  return (from: string, to: string) => {
+    const { drafts } = useBookingStore.getState();
+    if (!drafts[from]) return;
+    const holds = [drafts[from].holdId, drafts[to]?.holdId].filter((id) => id != null);
+    moveDraft(from, to);
+    // A hold ends by itself anyway, so a failure here changes nothing for the person.
+    void Promise.all(holds.map((id) => releaseHold(id).catch(() => undefined))).then(() =>
+      client.invalidateQueries({ queryKey: showtimeKeys.all }),
+    );
+  };
+}
+
 /** What the server asks for these seats, this food, this code and these points. */
 export const useQuote = (input: QuoteInput | null) =>
   useQuery({
