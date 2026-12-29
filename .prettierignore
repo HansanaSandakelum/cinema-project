@@ -1,0 +1,7 @@
+design/
+dist/
+public/mockServiceWorker.js
+src/mocks/generated/
+package-lock.json
+MASTER_PROMPT_FRONTEND.md
+docs/api-contract.md

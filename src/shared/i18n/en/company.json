@@ -1,0 +1,40 @@
+{
+  "about": { "meta": "About", "description": "Who we are.", "photo": "Photo of your building" },
+  "careers": {
+    "title": "Work with us",
+    "description": "Open jobs at the cinema, and how to apply.",
+    "jobs": "Open jobs",
+    "intro": "Choose a job to apply.",
+    "apply": "Apply: {{job}}",
+    "message": "Tell us about yourself",
+    "send": "Send application",
+    "sent": "Application sent",
+    "sentText": "Thank you. We will contact you by phone or email.",
+    "again": "Apply for another job"
+  },
+  "jobs": {
+    "frontOfHouse": { "title": "Front of house", "hours": "Full or part time, evenings" },
+    "projection": { "title": "Projection technician", "hours": "Full time" },
+    "kitchen": { "title": "Kitchen and counter", "hours": "Part time, weekends" }
+  },
+  "advertise": {
+    "title": "Your ad on our screen",
+    "meta": "Advertise",
+    "description": "Advertise before the movie, in the foyer or on tickets.",
+    "text": "Before the movie, in the foyer, or on every ticket. Tell us what you have in mind and we’ll send prices.",
+    "message": "What would you like to run?",
+    "send": "Ask for prices",
+    "sent": "Request sent",
+    "sentText": "Thank you. We will send prices to your email address.",
+    "again": "Send another request"
+  },
+  "policy": { "updated": "Updated {{date}}", "description": "{{title}} of {{name}}." },
+  "credits": {
+    "title": "Movie credits",
+    "description": "Where the movie details and pictures on this site come from.",
+    "source": "Movie details, posters and pictures can come from The Movie Database (TMDB).",
+    "notice": "This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
+    "logo": "The Movie Database (TMDB)",
+    "visit": "Visit TMDB"
+  }
+}

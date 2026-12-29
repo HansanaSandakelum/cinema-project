@@ -1,0 +1,88 @@
+{
+  "home": {
+    "title": "{{name}}, movies by day",
+    "meta": "Now showing",
+    "description": "See what is showing today and this week, and book your seats.",
+    "days": "Day",
+    "kinds": "Which movies",
+    "all": "All movies",
+    "local": "Local",
+    "international": "International",
+    "soon": "Soon",
+    "comingSoon": "Coming soon",
+    "strips": "Showings",
+    "movies": "Movies",
+    "seeMovies": "See all movies",
+    "moviesBack": "Previous movies",
+    "moviesOn": "More movies",
+    "started": "This showing has started"
+  },
+  "slides": {
+    "previous": "Previous showing",
+    "next": "Next showing",
+    "pause": "Pause the slides",
+    "play": "Play the slides"
+  },
+  "empty": {
+    "today": {
+      "all": "No movies today",
+      "local": "No local movies today",
+      "international": "No international movies today"
+    },
+    "soon": {
+      "all": "Nothing is coming soon yet",
+      "local": "No local movies coming soon yet",
+      "international": "No international movies coming soon yet"
+    },
+    "day": {
+      "all": "No movies on {{day}}",
+      "local": "No local movies on {{day}}",
+      "international": "No international movies on {{day}}"
+    },
+    "seeToday": "See today",
+    "seeSoon": "See what is coming",
+    "seeDay": "See {{day}}"
+  },
+  "book": "Book {{time}}",
+  "bookOn": "Book {{day}} {{time}}",
+  "bookName": "Book {{title}}, {{day}}, {{time}}, {{status}}",
+  "details": "Details",
+  "inHall": "In our hall from {{date}}",
+  "remind": {
+    "button": "Remind me",
+    "set": "Reminder set",
+    "title": "Remind me about {{title}}",
+    "text": "We send one SMS when tickets go on sale.",
+    "done": "Reminder set for {{title}}"
+  },
+  "list": {
+    "title": "All movies",
+    "description": "Every movie that is showing or coming soon, by category.",
+    "category": "Category",
+    "all": "All",
+    "language": "Language",
+    "anyLanguage": "Any language",
+    "day": "Day",
+    "anyDay": "Any day",
+    "search": "Search movies",
+    "none": "No movies match these filters",
+    "showAll": "Show all movies",
+    "card": "{{title}}, booking options",
+    "movieDetails": "Movie details",
+    "buy": "Buy ticket",
+    "noTimes": "New times will be added soon."
+  },
+  "movie": {
+    "close": "Close",
+    "play": "Play the trailer",
+    "trailer": "Trailer for {{title}}",
+    "watchElsewhere": "Watch the trailer on its own site",
+    "director": "Director",
+    "cast": "With",
+    "times": "Days and times",
+    "inCinemas": "In cinemas {{date}}",
+    "noTimes": "There are no showings in the next seven days.",
+    "missing": "This movie is not here",
+    "missingText": "It may have left the cinema."
+  }
+}

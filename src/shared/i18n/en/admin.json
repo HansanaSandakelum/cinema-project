@@ -1,0 +1,13 @@
+{
+  "title": "Staff admin",
+  "nav": {
+    "today": "Today",
+    "schedule": "Schedule",
+    "movies": "Movies",
+    "bookings": "Bookings",
+    "food": "Food and prices",
+    "offers": "Offers",
+    "members": "Members",
+    "staff": "Staff access"
+  }
+}

@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import './motion.css';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-page: #24252a;
+  --color-strip: #2f3037; /* unlit strip, poster loading */
+  --color-raised: #474751;
+  --color-line: #474751;
+  --color-panel: #102948;
+  --color-seat: #2f507b;
+  --color-seat-bright: #7aa5dc; /* the same blue for thin lines, which seat is too dark for */
+  --color-action: #e9c780;
+  --color-action-hover: #b9924f;
+  --color-highlight: #c58650;
+  --color-urgent: #8e522d;
+  --color-line-quiet: #505962;
+  --color-line-strong: #878e96; /* input lines, large words that are not selected */
+  --color-taken: #3a3b42; /* taken seats, giant background numbers */
+  --color-soft: #9c9489;
+  --color-mist: #d6d2c9; /* second lines on posters and in the menu */
+  --color-ink: #24252a; /* text on brass, copper or white */
+  --color-text: #fefcf8;
+  --color-danger-text: #ffb4ab;
+  --color-danger-panel: #3b1c1b;
+
+  --font-sans: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', system-ui, sans-serif;
+
+  --radius-control: 0.875rem; /* buttons, day tiles, menu items */
+  --radius-chip: 0.625rem; /* showtime chips */
+  --radius-panel: 1.375rem; /* admin panels, phone bar */
+
+  --text-showtime: 25vw;
+  --text-hero: clamp(2.875rem, 7.2vw, 9.375rem);
+  --text-title: clamp(2.5rem, min(5.5vw, 10vh), 8.25rem);
+  --text-section: 1.5625rem;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --animate-rise: rise 1s var(--ease-out-soft) backwards;
+  --animate-letters: letters 0.8s var(--ease-out-soft) backwards;
+  --animate-bar: bar 0.8s var(--ease-out-soft) backwards;
+
+  @keyframes rise {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes letters {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes bar {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 3px;
+  }
+  /* A title takes focus after navigation so screen readers read it. It is not a control. */
+  h1[tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@utility side-padding {
+  padding-inline: 1.125rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.25rem;
+  }
+}
+
+/* Big display text: weight 500, tight lines and letters. */
+@utility display {
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* A poster that is not selected. */
+@utility unlit {
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: luminosity;
+  opacity: 0.7;
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in or join</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; height: 100vh; min-height: 680px; overflow: hidden">
+<div aria-hidden="true" class="wide" style="position: absolute; inset: 0; display: flex; gap: 10px; opacity: .42; filter: grayscale(1)"><sc-for list="{{ art }}" as="a" hint-placeholder-count="7"><span style="flex: 1 1 0; min-width: 0; overflow: hidden; animation: rise 1.1s cubic-bezier(.16,1,.3,1) {{ a.d }} backwards"><img src="{{ a.src }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></span></sc-for></div>
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,37,42,0.45), rgba(36,37,42,0.88) 70%)"></span>
+<form style="position: relative; height: 100%; box-sizing: border-box; padding: 40px 36px 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+<h1 style="margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -0.02em">{{ title }}</h1>
+<sc-if value="{{ one }}" hint-placeholder-val="{{ true }}"><label style="width: 100%"><span class="sr">Mobile number</span><input class="line" type="tel" autocomplete="tel" placeholder="07X XXX XXXX" style="margin: 18px auto 0; display: block; max-width: 86cqw; height: 1.35em; padding: 0; text-align: center; font-size: clamp(42px, 9.500cqw, 210px); font-weight: 500; letter-spacing: -0.05em; border-bottom-color: #505962"></label></sc-if>
+<sc-if value="{{ two }}" hint-placeholder-val="{{ false }}"><label style="width: 100%"><span class="sr">6-digit code</span><input class="line" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="margin: 18px auto 0; display: block; max-width: 60cqw; height: 1.35em; padding: 0; text-align: center; font-size: clamp(48px, 11cqw, 230px); font-weight: 500; letter-spacing: 0.02em; border-bottom-color: #505962"></label></sc-if>
+<p style="margin: 24px 0 0; max-width: 30em">{{ note }}</p>
+<div style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><button type="button" class="go" onClick="{{ next }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 56px; padding: 0 30px">{{ act }}</button><button type="button" onClick="{{ other }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap; min-height: 56px; background: rgba(36,37,42,0.6)">{{ alt }}</button></div>
+</form>
+<a href="Main.dc.html" aria-label="Close, back to home" style="position: absolute; right: 24px; top: 20px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: rgba(16,41,72,0.8)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></a></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { two: false }; }
+
+renderVals() {
+const F = {
+avengers: { t: 'Avengers: Doomsday', o: '', g: 'Action', l: 'English', m: 150, len: '2h 30m', pos: '62% 40%', d: 'Heroes from three different worlds are thrown together to face Doctor Doom. None of them can stop him alone.', dir: 'Anthony and Joe Russo', cast: 'Robert Downey Jr., Chris Evans, Chris Hemsworth' },
+king: { t: 'King', o: '', g: 'Action', l: 'Hindi', m: 197, len: '3h 17m', pos: '50% 40%', d: 'A ruthless assassin trains a young woman who wants revenge for the death of her parents.', dir: 'Siddharth Anand', cast: 'Shah Rukh Khan, Suhana Khan, Deepika Padukone' },
+jumanji: { t: 'Jumanji: Open World', o: '', g: 'Adventure', l: 'English', m: 126, len: '2h 06m', pos: '50% 50%', d: 'Two worlds collide, and there is one last game to finish.', dir: '[Director]', cast: 'Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan' },
+eda: { t: 'Eda Raa', o: 'එදා රෑ', g: 'Drama', l: 'Sinhala', m: 140, len: '2h 20m', pos: '50% 50%', d: 'The life, the struggles and the songs of the singer Milton Mallawarachchi.', dir: 'Aruna Jayawardena', cast: 'Roshan Ravindra, Nethmi Roshel Rogers' },
+sokari: { t: 'Eka Gei Sokari', o: 'එක ගෙයි සොකරි', g: 'Drama', l: 'Sinhala', m: 110, len: '1h 50m', pos: '50% 40%', d: 'In a hill village in 1930s Wellassa, Sedera Menike grows up protected by her two brothers.', dir: 'Jackson Anthony', cast: 'Udari Warnakulasooriya, Akhila Dhanuddhara' },
+iceage: { t: 'Ice Age: Boiling Point', o: '', g: 'Animation', l: 'English', m: 150, len: '[Length]', pos: '50% 45%', d: 'Manny, Sid, Diego and the herd cross lava and dinosaurs to reach a part of the Lost World that nobody has seen.', dir: 'John C. Donkin', cast: 'Ray Romano, John Leguizamo, Denis Leary, Queen Latifah', soon: '5 Feb' },
+narnia: { t: 'Narnia: The Magician’s Nephew', o: '', g: 'Fantasy', l: 'English', m: 150, len: '[Length]', pos: '50% 40%', d: 'How Narnia began, from the story by C. S. Lewis.', dir: 'Greta Gerwig', cast: 'Emma Mackey, Daniel Craig, Meryl Streep', soon: '12 Feb' } };
+const SRC = {"avengers": "/_blob/404ca65b89464e5506cf329013f36656", "jumanji": "/_blob/a25870102248fcc0de9db0760a784759", "king": "/_blob/3b2576578e5ac0dad0d57428ca0c6b11", "eda": "/_blob/2011a2f73a20c6fa9849a11a7732bd05", "sokari": "/_blob/0cc82fb97837a6ccdab9f6afc354e11f", "iceage": "/_blob/a973e9846cc3f107ea0decd74c51ce9d", "narnia": "/_blob/53b88b87ae684975b478d6dae00fef8a"};
+const wk = [['sokari','9:30 am',0],['eda','11:45 am',0],['king','2:30 pm',2],['avengers','7:15 pm',1],['jumanji','10:15 pm',0]];
+const DAYS = [['Today', wk], ['Sat 26', [['jumanji','9:30 am',1],['avengers','12:00 pm',0],['king','3:00 pm',1],['avengers','7:30 pm',1]]], ['Sun 27', [['eda','9:30 am',0],['sokari','12:15 pm',0],['avengers','2:45 pm',0],['king','5:45 pm',0],['avengers','9:30 pm',0]]], ['Mon 28', wk.map((x) => [x[0], x[1], 0])], ['Tue 29', wk.slice(0, 4).map((x) => [x[0], x[1], 0])]];
+const NOTE = ['Seats available', 'Filling up', 'Last few seats'];
+const two = this.state.two;
+return { one: !two, two, title: two ? 'Type the code we sent' : 'Sign in or join with your mobile number', note: two ? 'No text yet? You can ask again in 30 seconds.' : 'We’ll text you a code. New here? The same step makes your account.', act: two ? 'Sign in' : 'Text me a code', alt: two ? 'Change number' : 'Use email', next: () => { if (two) location.href = 'Account.dc.html'; else this.setState({ two: true }); }, other: () => { if (two) this.setState({ two: false }); },
+art: ['sokari','jumanji','king','avengers','eda','iceage','narnia'].map((k, i) => ({ src: SRC[k], d: i * 70 + 'ms' })) };
+}
+}
+</script>
+</body>
+</html>

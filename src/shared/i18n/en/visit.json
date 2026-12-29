@@ -1,0 +1,40 @@
+{
+  "meta": "Visit",
+  "description": "Address, opening hours, parking, common questions and how to reach us.",
+  "plan": "Plan your visit",
+  "maps": "Open in Maps",
+  "map": "Map",
+  "facts": {
+    "open": "Open",
+    "openText": "Box office from {{opens}}, daily. Doors open 20 minutes before each movie.",
+    "parking": "Parking",
+    "parkingText": "{{spaces}} cars. Buses {{buses}} stop outside.",
+    "call": "Call",
+    "email": "Email"
+  },
+  "questions": "Common questions",
+  "faq": {
+    "change": {
+      "q": "Can I change or cancel?",
+      "a": "Yes, up to {{cancelLimit}} before the movie, from My account. The refund goes back to the card you paid with."
+    },
+    "children": {
+      "q": "How old must children be?",
+      "a": "{{ageRules}}. Under {{lapAge}} sit free on a parent’s lap."
+    },
+    "food": { "q": "Can I bring my own food?", "a": "{{foodPolicy}}." },
+    "access": {
+      "q": "Is the building step-free?",
+      "a": "Yes, with a lift from the car park and two wheelchair spaces in the front row. Book them online or call us."
+    }
+  },
+  "form": {
+    "title": "Write to us",
+    "message": "How can we help?",
+    "agree": "I agree to the <1>privacy policy</1>",
+    "send": "Send message",
+    "sent": "Message sent",
+    "sentText": "Thank you. We will answer you by email or phone.",
+    "again": "Send another message"
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Movie details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #24252A; color: #FEFCF8; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; font-size: 16px"><img src="/_blob/404ca65b89464e5506cf329013f36656" alt="Poster for Avengers: Doomsday" style="position: absolute; left: 0; top: 0; width: 390px; height: 585px; object-fit: cover; animation: sliver .9s cubic-bezier(.7,0,.2,1) backwards"><span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 250px; height: 336px; background: linear-gradient(180deg, rgba(36,37,42,0), #24252A 78%)"></span>
+<a href="PhoneHome.dc.html" aria-label="Close" style="position: absolute; right: 14px; top: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 15px; background: rgba(16,41,72,0.8)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"></path></svg></a>
+<button type="button" aria-label="Play the trailer" style="position: absolute; left: 157px; top: 118px; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgba(254,252,248,0.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #FEFCF8; animation: pop .6s cubic-bezier(.16,1,.3,1) .7s backwards"><svg width="22" height="24" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 3 L23 14 L5 25 Z" fill="currentColor"></path></svg></button>
+<div style="position: absolute; left: 18px; right: 18px; bottom: 104px"><h1 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: 56px"><span style="display: block; overflow: hidden; padding-bottom: .1em"><span style="display: inline-block; animation: upA .8s cubic-bezier(.16,1,.3,1) .35s backwards">Avengers:</span></span><span style="display: block; overflow: hidden; padding-bottom: .14em; margin-top: -.1em"><span style="display: inline-block; animation: upA .8s cubic-bezier(.16,1,.3,1) .45s backwards">Doomsday</span></span></h1><p style="margin: 6px 0 0; color: #C9C5BC">Action, 2h 30m, English</p><p style="margin: 10px 0 0; line-height: 1.4">Heroes from three different worlds are thrown together to face Doctor Doom.</p>
+<div style="margin: 18px -18px 0 0; display: flex; gap: 26px; overflow-x: auto"><div style="flex: 0 0 auto"><div style="font-size: 14px; color: #C9C5BC">Today</div><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #E9C780">7:15 pm</a></div><div style="flex: 0 0 auto"><div style="font-size: 14px; color: #C9C5BC">Sat 26</div><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #FEFCF8">12:00 pm</a><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #FEFCF8">7:30 pm</a></div><div style="flex: 0 0 auto"><div style="font-size: 14px; color: #C9C5BC">Sun 27</div><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #FEFCF8">2:45 pm</a><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #FEFCF8">9:30 pm</a></div><div style="flex: 0 0 auto"><div style="font-size: 14px; color: #C9C5BC">Mon 28</div><a href="PhoneSeats.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 23px; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; color: #FEFCF8">7:15 pm</a></div></div></div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 6; animation: dockup .8s cubic-bezier(.16,1,.3,1) .3s backwards"><nav aria-label="Main" style="display: flex; align-items: center; padding: 8px; border-radius: 22px; background: rgba(16,41,72,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(254,252,248,0.09), 0 14px 40px rgba(0,0,0,0.4)"><a href="PhoneHome.dc.html" aria-label="Home" style="flex: 0 0 48px; height: 52px; display: flex; align-items: center; justify-content: center; color: #C9C5BC"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 L10 3 L17 9 V17 H12 V12 H8 V17 H3 Z"></path></svg></a><a href="PhoneHome.dc.html" aria-label="Movies" aria-current="page" style="flex: 0 0 48px; height: 52px; display: flex; align-items: center; justify-content: center; color: #E9C780"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 4 H7 V16 H3 Z M8.500 4 H12 V16 H8.500 Z M13.500 4 H17 V16 H13.500 Z"></path></svg></a><a href="PhoneAccount.dc.html" aria-label="Tickets" style="flex: 0 0 48px; height: 52px; display: flex; align-items: center; justify-content: center; color: #C9C5BC"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 H18 V8 a2 2 0 0 0 0 4 V15 H2 V12 a2 2 0 0 0 0 -4 Z"></path></svg></a><a href="PhoneAccount.dc.html" aria-label="Rewards" style="flex: 0 0 48px; height: 52px; display: flex; align-items: center; justify-content: center; color: #C9C5BC"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.500 L12.300 7.300 L17.500 8 L13.700 11.600 L14.700 16.800 L10 14.200 L5.300 16.800 L6.300 11.600 L2.500 8 L7.700 7.300 Z"></path></svg></a><span style="flex: 1"></span><a class="go" href="PhoneSeats.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 52px; padding: 0 20px; color: #24252A">Book 7:15 pm</a></nav></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {  }; }
+
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

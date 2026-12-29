@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rewards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; height: 100vh; min-height: 680px; overflow: hidden">
+<div style="height: 100%; box-sizing: border-box; padding: 100px 36px 36px; display: flex; flex-direction: column; justify-content: space-between">
+<div class="stack" style="display: flex; justify-content: space-between; gap: 32px"><h1 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(38px, 4.700cqw, 104px)">Spend Rs {{ spend }},<br>get this many points.</h1><p style="margin: 6px 0 0; max-width: 19em; font-size: 20px; line-height: 1.4">3 points for every Rs 100 on tickets and food. 1 point is worth Rs 1, any time you book.</p></div>
+<div><div aria-hidden="true" style="text-align: center; white-space: nowrap; font-size: min(33cqw, 54vh); font-weight: 500; letter-spacing: -0.065em; line-height: .84; color: #E9C780; font-variant-numeric: tabular-nums; animation: rise 1s cubic-bezier(.16,1,.3,1) backwards">{{ points }}</div>
+<label style="display: block; margin-top: 3vh"><span class="sr">What you spend in a month, in rupees</span><input type="range" min="500" max="30000" step="500" value="{{ val }}" onInput="{{ set }}" onChange="{{ set }}" aria-valuetext="{{ say }}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #E9C780; cursor: grab"></label></div>
+<div class="wide" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px"><p style="margin: 0"><strong style="font-weight: 600">Birthday month.</strong> <span style="color: #9C9489">A free popcorn and 250 points.</span></p><p style="margin: 0"><strong style="font-weight: 600">Members first.</strong> <span style="color: #9C9489">Book big releases a day early.</span></p><p style="margin: 0"><strong style="font-weight: 600">12 months.</strong> <span style="color: #9C9489">Points last a year. We remind you first.</span></p></div>
+</div><div style="position: absolute; left: 0; right: 0; top: 0; z-index: 6; animation: dock .8s cubic-bezier(.16,1,.3,1) backwards"><dc-import name="SiteHeader" active="Rewards" label="Join free" href="SignIn.dc.html" hint-size="100%,68px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { v: 6000 }; }
+
+renderVals() {
+const v = this.state.v, c = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ','), p = Math.floor(v / 100) * 3;
+return { val: v, spend: c(v), points: c(p), say: 'Rs ' + c(v) + ', ' + p + ' points', set: (e) => this.setState({ v: Number(e.target.value) }) };
+}
+}
+</script>
+</body>
+</html>

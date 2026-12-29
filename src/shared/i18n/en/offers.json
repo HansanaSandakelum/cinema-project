@@ -1,0 +1,12 @@
+{
+  "title": "Offers and giveaways",
+  "meta": "Offers",
+  "description": "Ways to pay less for a movie, and seats to win.",
+  "see": "See all offers",
+  "members": "For members",
+  "from": "From {{date}}",
+  "until": "Until {{date}}",
+  "none": "No offers right now",
+  "noneText": "New ones will be here. Tickets are on sale as usual.",
+  "movies": "See all movies"
+}

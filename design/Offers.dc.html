@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; height: 100vh; min-height: 680px; overflow: hidden">
+<div style="height: 100%; box-sizing: border-box; padding: 90px 36px 36px; display: flex; align-items: center; gap: 5cqw" class="stack auto">
+<div style="flex: 1 1 56%; min-width: 0"><h1 class="sr">Offers and giveaways</h1><sc-for list="{{ list }}" as="o" hint-placeholder-count="6"><div style="overflow: hidden"><button type="button" aria-pressed="{{ o.on }}" onMouseEnter="{{ o.pick }}" onFocus="{{ o.pick }}" onClick="{{ o.pick }}" style="display: block; padding: 5px 0 10px; border: 0; background: transparent; text-align: left; color: {{ o.c }}; transition: color .35s; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; line-height: 1.06; font-size: clamp(34px, min(5.400cqw, 9.600vh), 122px); animation: upA .8s cubic-bezier(.16,1,.3,1) {{ o.d }} backwards">{{ o.t }}</button></div></sc-for></div>
+<div style="flex: 1 1 34%; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><sc-if value="{{ film }}" hint-placeholder-val="{{ false }}"><img src="/_blob/a973e9846cc3f107ea0decd74c51ce9d" alt="Poster for Ice Age: Boiling Point" style="width: min(100%, 34vh); aspect-ratio: 2 / 3; object-fit: cover; animation: rise .8s cubic-bezier(.16,1,.3,1) backwards"></sc-if><p style="margin: 0; font-size: 34px; line-height: 1.12; font-weight: 500; letter-spacing: -0.035em; color: #E9C780">{{ get }}</p><p style="margin: 0; font-size: 20px; line-height: 1.4; max-width: 22em">{{ about }}</p><p style="margin: 0; color: #9C9489">{{ how }}</p></div>
+</div><div style="position: absolute; left: 0; right: 0; top: 0; z-index: 6; animation: dock .8s cubic-bezier(.16,1,.3,1) backwards"><dc-import name="SiteHeader" active="Offers" label="{{ act }}" href="Booking.dc.html" hint-size="100%,68px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { i: 0 }; }
+
+renderVals() {
+const L = [['Weekday mornings','[X]% off tickets','Every show that starts before noon, Monday to Thursday.','Applied for you at checkout','Book a morning'],['Family of four','Rs [price]','Four tickets, two large popcorns and four soft drinks in one price.','Choose it on the food step','Book for four'],['Student Tuesday','Rs [price] a ticket','Bring a valid student card to the door. One ticket per card.','Use code STUDENT','Book Tuesday'],['Birthday month','A free popcorn','Members get it with bonus points, any day of their birthday month.','Added to your account','Book tickets'],['Bank card weekends','[X]% off with [bank]','Pay with a partner bank’s card on Saturday or Sunday, for up to four tickets.','Pay with the partner card','Book the weekend'],['Win Ice Age seats','Two seats at the first show','Ten members will be picked and told by SMS on 29 January.','Members only','Enter']];
+const i = this.state.i, o = L[i];
+return { get: o[1], about: o[2], how: o[3], act: o[4], film: i === 5, list: L.map((x, k) => ({ t: x[0], on: k === i ? 'true' : 'false', c: k === i ? '#FEFCF8' : '#878E96', d: k * 60 + 'ms', pick: () => { if (k !== i) this.setState({ i: k }); } })) };
+}
+}
+</script>
+</body>
+</html>

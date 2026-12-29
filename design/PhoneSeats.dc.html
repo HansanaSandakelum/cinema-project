@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #24252A; color: #FEFCF8; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; font-size: 16px">
+<h1 class="sr">Pick your seats</h1><p style="margin: 0; padding: 20px 18px 0; text-align: center">Avengers: Doomsday, 7:15 pm</p>
+<div aria-hidden="true" style="position: relative; height: 92px; margin: 14px 18px 0"><img src="/_blob/404ca65b89464e5506cf329013f36656" alt="" style="position: absolute; inset: 0; width: 100%; height: 66px; object-fit: cover; object-position: 50% 22%; clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%)"><img src="/_blob/404ca65b89464e5506cf329013f36656" alt="" style="position: absolute; left: 5%; top: 40px; width: 90%; height: 150px; object-fit: cover; object-position: 50% 22%; filter: blur(34px); opacity: .4"></div>
+<div role="group" aria-label="Part of the hall" style="position: relative; display: flex; justify-content: center; gap: 34px; margin: 2px 0 10px"><sc-for list="{{ parts }}" as="p" hint-placeholder-count="3"><button type="button" class="word" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="min-height: 44px; padding: 0 2px; border: 0; background: transparent; font-size: 17px; font-weight: 500; color: {{ p.c }}">{{ p.label }}</button></sc-for></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 7px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div style="display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: {{ r.pad }}"><span style="width: 18px; font-size: 14px; color: #9C9489">{{ r.name }}</span><sc-for list="{{ r.seats }}" as="s" hint-placeholder-count="6"><button type="button" aria-label="{{ s.label }}" aria-pressed="{{ s.on }}" aria-disabled="{{ s.taken }}" onClick="{{ s.toggle }}" style="width: 46px; height: 46px; padding: 0; border: 0; background: transparent"><span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 28%; background: {{ s.bg }}; color: #24252A; font-weight: 600; transform: scale({{ s.scale }}); transition: transform .45s cubic-bezier(.16,1,.3,1), background-color .25s">{{ s.n }}</span></button></sc-for><span style="width: 18px"></span></div></sc-for></div>
+<div style="display: flex; justify-content: center; gap: 20px; margin-top: 18px; font-size: 15px"><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 14px; height: 14px; border-radius: 28%; background: #2F507B"></span>Rs 1,200</span><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 14px; height: 14px; border-radius: 28%; background: #C58650"></span>Rs 1,800</span><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #878E96"></span>Taken</span></div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 6; animation: dockup .8s cubic-bezier(.16,1,.3,1) .3s backwards"><nav aria-label="Main" style="display: flex; align-items: center; padding: 8px; border-radius: 22px; background: rgba(16,41,72,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(254,252,248,0.09), 0 14px 40px rgba(0,0,0,0.4)"><a href="PhoneMovie.dc.html" aria-label="Go back" style="flex: 0 0 48px; height: 52px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 L6 10 L12 16"></path></svg></a><span style="flex: 1; min-width: 0; padding: 0 14px 0 4px; line-height: 1.25"><span style="display: block; font-size: 14px; color: #C9C5BC">{{ names }}</span><span style="display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.02em">{{ total }}</span></span><a class="go" href="PhoneFood.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 52px; padding: 0 20px; color: #24252A">Add food</a></nav></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { p: 'Centre', seats: { F7: 1, F8: 1 } }; }
+
+renderVals() {
+const st = this.state, R = { Left: [1, 4], Centre: [5, 10], Right: [11, 14] }, [a, b] = R[st.p];
+const taken = (r, n) => ((r * 31 + n * 17 + r * n * 7) % 11) < 7 && !(r === 5 && (n === 7 || n === 8)) && !(r === 0 && (n === 1 || n === 14));
+const ch = Object.keys(st.seats).filter((k) => st.seats[k]).sort(), sum = ch.reduce((x, k) => x + (k[0] > 'F' ? 1800 : 1200), 0);
+return { names: ch.join(', ') || 'Pick your seats', total: 'Rs ' + String(sum).replace(/\B(?=(\d{3})+$)/g, ','), parts: Object.keys(R).map((label) => ({ label, on: st.p === label ? 'true' : 'false', c: st.p === label ? '#FEFCF8' : '#9C9489', pick: () => this.setState({ p: label }) })),
+rows: 'ABCDEFGH'.split('').map((name, r) => ({ name, pad: r === 6 ? '8px' : '0px', seats: Array.from({ length: b - a + 1 }, (_, i) => { const n = a + i, id = name + n, t = taken(r, n), on = !!st.seats[id]; return { n: on ? n : '', on: on ? 'true' : 'false', taken: t ? 'true' : 'false', label: 'Row ' + name + ' seat ' + n + (t ? ', taken' : r > 5 ? ', premium' : ', standard'), bg: t ? '#878E96' : on ? '#E9C780' : r > 5 ? '#C58650' : '#2F507B', scale: t ? .13 : 1, toggle: () => { if (!t && (on || ch.length < 10)) this.setState({ seats: { ...st.seats, [id]: !on } }); } }; }) })) };
+}
+}
+</script>
+</body>
+</html>

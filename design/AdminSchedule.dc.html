@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin, schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Anek+Tamil:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+
+</style>
+</helmet>
+<div style="min-height: 940px; display: flex; flex-wrap: wrap; align-items: stretch; background: #24252A; color: #FEFCF8; font-family: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.45"><div style="flex: 1 0 232px; background: #102948"><dc-import name="AdminNav" active="Schedule" hint-size="100%,900px"></dc-import></div><main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 36px 48px"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px"><h1 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; font-size: 56px; line-height: 1.12; text-wrap: balance; letter-spacing: -0.04em">Schedule, 25 to 31 December</h1><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: none">Copy to next week</button><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: none">Add a showing</button></div></div>
+<div style="margin-top: 24px; overflow-x: auto; padding-bottom: 6px"><div style="min-width: 960px"><div style="display: flex"><div style="flex: 0 0 104px"></div><div style="flex: 1; position: relative; height: 28px; font-size: 15px; color: #9C9489"><sc-for list="{{ hours }}" as="h" hint-placeholder-count="7"><span style="position: absolute; left: {{ h.left }}">{{ h.label }}</span></sc-for></div></div>
+<sc-for list="{{ halls }}" as="hall" hint-placeholder-count="7"><div style="display: flex; align-items: center; border-top: 1px solid #474751"><div style="flex: 0 0 104px; font-weight: 700">{{ hall.name }}</div><div style="flex: 1; position: relative; height: 68px"><sc-for list="{{ hall.shows }}" as="s" hint-placeholder-count="4"><span aria-hidden="true" style="position: absolute; top: 6px; height: 56px; left: {{ s.cl }}; width: {{ s.cw }}; background: repeating-linear-gradient(135deg, #505962 0 4px, #24252A 4px 8px)"></span><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}" style="position: absolute; top: 6px; height: 56px; left: {{ s.left }}; width: {{ s.width }}; box-sizing: border-box; padding: 8px; border: 0; border-radius: 0; background: {{ s.bg }}; color: #FEFCF8; text-align: left; line-height: 1.2; overflow: hidden"><span style="display: block; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.title }}</span><span style="display: block; font-size: 13px">{{ s.time }}</span></button></sc-for></div></div></sc-for><div style="border-top: 1px solid #474751"></div></div></div>
+<p style="margin: 10px 0 0; font-size: 15px; color: #9C9489">Striped time after each showing is for cleaning, 20 minutes.</p>
+<section aria-label="Edit showing" style="margin-top: 24px; background: #102948; border-radius: 22px; padding: 24px"><h2 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; font-size: 20.2px; line-height: 1.12; letter-spacing: -0.04em">{{ cur.title }}, {{ cur.day }}, {{ cur.time }}</h2><div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Movie<input type="text" value="{{ cur.title }}" readonly style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #878E96; border-radius: 12px; background: #24252A; color: #FEFCF8; font-family: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Starts<input type="text" value="{{ cur.time }}" readonly style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #878E96; border-radius: 12px; background: #24252A; color: #FEFCF8; font-family: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Hall free again<input type="text" value="{{ cur.free }}" readonly style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #878E96; border-radius: 12px; background: #24252A; color: #FEFCF8; font-family: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Standard seat<input type="text" value="{{ cur.price }}" readonly style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #878E96; border-radius: 12px; background: #24252A; color: #FEFCF8; font-family: inherit; font-size: 16px"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Premium seat<input type="text" value="{{ cur.prem }}" readonly style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1px solid #878E96; border-radius: 12px; background: #24252A; color: #FEFCF8; font-family: inherit; font-size: 16px"></label></div><div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: none">Save showing</button><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: none">Remove showing</button><span>{{ cur.sold }}</span></div></section></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { d: 0, sel: '0-3' }; }
+
+renderVals() {
+const S = 9, span = 15.9, pct = (x) => (x / span * 100).toFixed(2) + '%';
+const fmt = (t) => { const hh = Math.floor(t + 0.001), m = Math.round((t - hh) * 60 + 0.001), k = hh % 12 === 0 ? 12 : hh % 12; return k + ':' + String(m).padStart(2, '0') + (hh % 24 >= 12 ? ' pm' : ' am'); };
+const len = { 'Avengers: Doomsday': 150, 'Jumanji: Open World': 126, 'King': 197, 'Eda Raa': 140, 'Eka Gei Sokari': 110 };
+const wk = (late) => [['Eka Gei Sokari',9.5,52],['Eda Raa',11.75,39],['King',14.5,104],['Avengers: Doomsday',19.25,65]].concat(late ? [['Jumanji: Open World',22.25,34]] : []);
+const plan = [['Fri 25',wk(1)],['Sat 26',[['Jumanji: Open World',9.5,70],['Avengers: Doomsday',12,41],['King',15,72],['Avengers: Doomsday',19.5,76]]],['Sun 27',[['Eda Raa',9.5,46],['Eka Gei Sokari',12.25,28],['Avengers: Doomsday',14.75,35],['King',17.75,40],['Avengers: Doomsday',21.5,27]]],['Mon 28',wk(1)],['Tue 29',wk(0)],['Wed 30',wk(1)],['Thu 31',wk(1)]];
+let cur = {};
+const halls = plan.map(([name, shows], r) => ({ name, shows: shows.map(([title, t, sold], i) => { const id = r + '-' + i, on = this.state.sel === id, L = len[title] / 60, n = r < 3 ? sold : Math.round(sold / (r + 2)); if (on) cur = { title, day: name, time: fmt(t), free: fmt(t + L + 1 / 3), price: 'Rs 1,200', prem: 'Rs 1,800', sold: n + ' of 112 seats sold. Removing it refunds everyone.' }; return { title, time: fmt(t), on: on ? 'true' : 'false', bg: on ? '#8E522D' : '#2F507B', left: pct(t - S), width: pct(L), cl: pct(t - S + L), cw: pct(1 / 3), pick: () => this.setState({ sel: id }) }; }) }));
+return { halls, cur, hours: [10,12,14,16,18,20,22,24].map((x) => ({ label: fmt(x).replace(':00', ''), left: pct(x - S) })) };
+}
+}
+</script>
+</body>
+</html>

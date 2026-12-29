@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node", "vite/client"] },
+  "files": [],
+  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "e2e"],
+  "references": []
+}

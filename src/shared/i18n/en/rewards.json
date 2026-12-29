@@ -1,0 +1,19 @@
+{
+  "meta": "Rewards",
+  "description": "Get points for tickets and food, and spend them on your next movie.",
+  "title": "Spend {{spend}},",
+  "titleEnd": "get this many points.",
+  "rule": "3 points for every Rs 100 on tickets and food. 1 point is worth Rs 1, any time you book.",
+  "slider": "What you spend in a month, in rupees",
+  "value": "{{spend}}, {{points}} points",
+  "facts": {
+    "label": "What members get",
+    "birthday": { "title": "Birthday month.", "text": "A free popcorn and 250 points." },
+    "first": { "title": "Members first.", "text": "Book big releases a day early." },
+    "year": { "title": "12 months.", "text": "Points last a year. We remind you first." }
+  },
+  "join": "Join free",
+  "mine": "See my points",
+  "sectionTitle": "3 points for every Rs 100",
+  "see": "See rewards"
+}

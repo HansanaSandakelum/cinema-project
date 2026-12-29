@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Anek+Tamil:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<nav aria-label="Admin" style="box-sizing: border-box; min-height: 900px; height: 100%; background: #102948; color: #FFFFFF; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; font-family: 'Hanken Grotesk', Arial, sans-serif; font-size: 16px"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 12px 18px; color: #FFFFFF; text-decoration: none; font-weight: 500; letter-spacing: -0.045em; font-size: 18px; letter-spacing: -0.04em"><svg width="30" height="21" viewBox="0 0 34 24" aria-hidden="true"><path d="M0 0 H34 V8 a4 4 0 0 0 0 8 V24 H0 V16 a4 4 0 0 0 0 -8 Z" fill="#E9C780"></path><path d="M13 6 L23 12 L13 18 Z" fill="#24252A"></path></svg>Your Cinema</a><a href="AdminToday.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bToday }}; color: {{ cToday }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 V12 H9 V20 M10 20 V5 H15 V20 M16 20 V9 H21 V20"></path></svg>Today</a><a href="AdminSchedule.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bSchedule }}; color: {{ cSchedule }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M3 6 H14 M8 12 H21 M5 18 H16" stroke-width="3.500"></path></svg>Schedule</a><a href="AdminFilms.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bMovies }}; color: {{ cMovies }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="M8 5 V19 M16 5 V19"></path></svg>Movies</a><a href="AdminBookings.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bBookings }}; color: {{ cBookings }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M3 7 H21 V10.500 a1.500 1.500 0 0 0 0 3 V17 H3 V13.500 a1.500 1.500 0 0 0 0 -3 Z"></path></svg>Bookings</a><a href="AdminFood.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bFood }}; color: {{ cFood }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 H18 L16.500 21 H7.500 Z M6 9 a3 3 0 0 1 4 -4 a3 3 0 0 1 5 0 a3 3 0 0 1 3 4"></path></svg>Food and prices</a><a href="AdminOffers.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bOffers }}; color: {{ cOffers }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><circle cx="7.500" cy="7.500" r="2.500"></circle><circle cx="16.500" cy="16.500" r="2.500"></circle><path d="M18 5 L6 19"></path></svg>Offers</a><a href="AdminMembers.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bMembers }}; color: {{ cMembers }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21 Q4 14 12 14 Q20 14 20 21"></path></svg>Members</a><a href="AdminStaff.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: {{ bStaff }}; color: {{ cStaff }}; text-decoration: none; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9"></rect><path d="M8 11 V8 a4 4 0 0 1 8 0 V11"></path></svg>Staff access</a><div style="margin-top: auto; padding: 16px 12px 0; border-top: 1px solid #474751; font-size: 15px"><div style="font-weight: 600">Ishara F.</div><div style="color: #9C9489">Manager</div></div></nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["Today","Schedule","Movies","Bookings","Food","Offers","Members","Staff"],"default":"Today"},"$preview":{"width":232,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {}; }
+
+renderVals() {
+const o = {}; ['Today','Schedule','Movies','Bookings','Food','Offers','Members','Staff'].forEach((k) => { const on = (this.props.active ?? 'Today') === k; o['b' + k] = on ? '#E9C780' : 'transparent'; o['c' + k] = on ? '#24252A' : '#FEFCF8'; }); return o;
+}
+}
+</script>
+</body>
+</html>

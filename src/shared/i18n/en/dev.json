@@ -1,0 +1,50 @@
+{
+  "ui": {
+    "title": "Shared parts",
+    "intro": "Every shared component in each of its states. This page exists in development only.",
+    "sections": {
+      "buttons": "Buttons",
+      "fields": "Fields",
+      "choices": "Choices",
+      "movies": "Posters and strips",
+      "status": "Status and messages",
+      "states": "Loading, empty and error",
+      "table": "Table",
+      "colours": "Colours"
+    },
+    "replay": "Play again"
+  },
+  "panel": {
+    "open": "Mock API",
+    "title": "Mock API",
+    "next": "Next request",
+    "none": "Normal",
+    "slow": "Slow, 5 seconds",
+    "fail": "Fails",
+    "seatTaken": "Seat taken, on the next hold or booking",
+    "expireHold": "Hold expires",
+    "waiting": "Waiting for the next matching request",
+    "member": "Signed-in member",
+    "signedOut": "Nobody",
+    "staff": "Staff role",
+    "staffNone": "Not signed in",
+    "motion": "Motion",
+    "reset": "Reset mock data",
+    "resetDone": "Mock data is new again"
+  },
+  "payment": {
+    "title": "Test payment",
+    "text": "This page stands in for the payment provider. No money moves and no card is needed.",
+    "reference": "Booking {{reference}}",
+    "pay": "Pay",
+    "fail": "Fail",
+    "leave": "Leave pending"
+  },
+  "roles": {
+    "manager": "Manager",
+    "scheduler": "Scheduler",
+    "box_office": "Box office",
+    "kitchen": "Kitchen",
+    "marketing": "Marketing"
+  }
+}

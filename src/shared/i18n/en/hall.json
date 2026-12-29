@@ -1,0 +1,33 @@
+{
+  "title": "One hall. All stars.",
+  "meta": "The hall",
+  "description": "See the hall, the seats and what they cost.",
+  "photo": "Our hall seen from the screen: rows of midnight blue seats, blue light frames and a ceiling of small stars",
+  "where": "Where will you sit?",
+  "screen": "Screen",
+  "rows": "Rows {{from}} to {{to}}",
+  "twoRows": "Rows {{from}} and {{to}}",
+  "row": "Row {{from}}",
+  "spaces": "Spaces {{ids}}",
+  "zones": {
+    "front": { "name": "Front", "text": "{{where}}. The screen fills your view. {{price}}." },
+    "middle": {
+      "name": "Middle",
+      "text": "{{where}}. The middle of the screen is at eye level. {{price}}."
+    },
+    "premium": { "name": "Premium", "text": "{{where}}. With more room for your legs. {{price}}." },
+    "wheelchair": {
+      "name": "Wheelchair",
+      "text": "{{where}}, with a seat beside you for a companion. {{price}}."
+    }
+  },
+  "plan": "Seat plan. {{zone}} is marked.",
+  "noPlan": "The seat plan comes back when new showings are added.",
+  "facts": "About the hall",
+  "seats_one": "{{count}} seat",
+  "seats_other": "{{count}} seats",
+  "wheelchairs_one": "{{count}} wheelchair space",
+  "wheelchairs_other": "{{count}} wheelchair spaces",
+  "see": "See the hall",
+  "find": "Find a movie"
+}

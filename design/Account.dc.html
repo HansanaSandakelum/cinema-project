@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My account</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; height: 100vh; min-height: 680px; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; animation: sliver 1s cubic-bezier(.7,0,.2,1) backwards"><img src="/_blob/404ca65b89464e5506cf329013f36656" alt="" style="position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 2 / 3; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent); mask-image: linear-gradient(90deg, #000 50%, transparent)"><span style="position: absolute; left: 0; bottom: 0; width: 60%; height: 60%; background: linear-gradient(180deg, rgba(36,37,42,0), rgba(36,37,42,0.95) 80%)"></span></div>
+<div style="position: relative; height: 100%; box-sizing: border-box; padding: 84px 36px 36px; display: flex; gap: 4cqw" class="stack">
+<div style="flex: 0 0 38cqw; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 6px"><h1 class="sr">My account</h1><p style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(54px, 8.600cqw, 190px)">7:15 pm</p><p style="margin: 0; font-size: 21px; font-weight: 500">Tonight, Avengers: Doomsday</p><p style="margin: 0; color: #C9C5BC">Seats F7 and F8. Food is ready from 6:55 pm.</p><a href="Visit.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Change or cancel</a></div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<div role="group" aria-label="Account" style="display: flex; gap: 28px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" class="word" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="min-height: 44px; padding: 0 2px; border: 0; background: transparent; font-size: 17px; font-weight: 500; color: {{ t.c }}">{{ t.label }}</button></sc-for></div>
+<sc-if value="{{ isVisits }}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 0; min-height: 0; margin-top: 18px; display: flex; gap: 10px"><sc-for list="{{ visits }}" as="v" hint-placeholder-count="2"><a href="Movie.dc.html" onMouseEnter="{{ v.light }}" onFocus="{{ v.light }}" style="flex: {{ v.grow }} 1 0; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: #FEFCF8; transition: flex-grow .9s cubic-bezier(.16,1,.3,1)"><span style="isolation: isolate; background: #474751; position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; animation: rise 1s cubic-bezier(.16,1,.3,1) {{ v.d }} backwards"><img class="tint" src="{{ v.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="{{ v.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: {{ v.clip }}; transition: clip-path .75s cubic-bezier(.16,1,.3,1)"></span><span style="padding-top: 12px; font-weight: 600">{{ v.t }}</span><span style="font-size: 15px; color: #9C9489">{{ v.n }}</span></a></sc-for></div></sc-if>
+<sc-if value="{{ isPoints }}" hint-placeholder-val="{{ false }}"><div style="margin: auto 0"><div style="font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(90px, 19cqw, 420px); line-height: .84; color: #E9C780; animation: rise .9s cubic-bezier(.16,1,.3,1) backwards">640</div><p style="margin: 20px 0 22px; font-size: 20px">points, worth Rs 640</p><sc-for list="{{ log }}" as="l" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 16px; padding: 7px 0"><span style="color: #9C9489">{{ l.d }}</span><span>{{ l.t }}</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{ l.p }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}"><form style="margin: auto 0; max-width: 560px; display: flex; flex-direction: column; gap: 26px"><label style="color: #9C9489; font-size: 16px">Full name<input class="line" type="text" value="Nadeesha P." style="display: block; height: 52px; padding: 0; font-size: 25px"></label><label style="color: #9C9489; font-size: 16px">Mobile number<input class="line" type="tel" value="[Mobile number]" style="display: block; height: 52px; padding: 0; font-size: 25px"></label><label style="color: #9C9489; font-size: 16px">Email<input class="line" type="email" value="[Email address]" style="display: block; height: 52px; padding: 0; font-size: 25px"></label><label style="color: #9C9489; font-size: 16px">Birthday<input class="line" type="text" value="[Day and month]" style="display: block; height: 52px; padding: 0; font-size: 25px"></label><div style="display: flex; gap: 10px"><button type="button" class="go" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap">Save details</button><a href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap">Sign out</a></div></form></sc-if>
+</div></div><div style="position: absolute; left: 0; right: 0; top: 0; z-index: 6; animation: dock .8s cubic-bezier(.16,1,.3,1) backwards"><dc-import name="SiteHeader" active="Account" label="Show ticket" href="BookingDone.dc.html" hint-size="100%,68px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { t: 0, v: 0 }; }
+
+renderVals() {
+const F = {
+avengers: { t: 'Avengers: Doomsday', o: '', g: 'Action', l: 'English', m: 150, len: '2h 30m', pos: '62% 40%', d: 'Heroes from three different worlds are thrown together to face Doctor Doom. None of them can stop him alone.', dir: 'Anthony and Joe Russo', cast: 'Robert Downey Jr., Chris Evans, Chris Hemsworth' },
+king: { t: 'King', o: '', g: 'Action', l: 'Hindi', m: 197, len: '3h 17m', pos: '50% 40%', d: 'A ruthless assassin trains a young woman who wants revenge for the death of her parents.', dir: 'Siddharth Anand', cast: 'Shah Rukh Khan, Suhana Khan, Deepika Padukone' },
+jumanji: { t: 'Jumanji: Open World', o: '', g: 'Adventure', l: 'English', m: 126, len: '2h 06m', pos: '50% 50%', d: 'Two worlds collide, and there is one last game to finish.', dir: '[Director]', cast: 'Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan' },
+eda: { t: 'Eda Raa', o: 'එදා රෑ', g: 'Drama', l: 'Sinhala', m: 140, len: '2h 20m', pos: '50% 50%', d: 'The life, the struggles and the songs of the singer Milton Mallawarachchi.', dir: 'Aruna Jayawardena', cast: 'Roshan Ravindra, Nethmi Roshel Rogers' },
+sokari: { t: 'Eka Gei Sokari', o: 'එක ගෙයි සොකරි', g: 'Drama', l: 'Sinhala', m: 110, len: '1h 50m', pos: '50% 40%', d: 'In a hill village in 1930s Wellassa, Sedera Menike grows up protected by her two brothers.', dir: 'Jackson Anthony', cast: 'Udari Warnakulasooriya, Akhila Dhanuddhara' },
+iceage: { t: 'Ice Age: Boiling Point', o: '', g: 'Animation', l: 'English', m: 150, len: '[Length]', pos: '50% 45%', d: 'Manny, Sid, Diego and the herd cross lava and dinosaurs to reach a part of the Lost World that nobody has seen.', dir: 'John C. Donkin', cast: 'Ray Romano, John Leguizamo, Denis Leary, Queen Latifah', soon: '5 Feb' },
+narnia: { t: 'Narnia: The Magician’s Nephew', o: '', g: 'Fantasy', l: 'English', m: 150, len: '[Length]', pos: '50% 40%', d: 'How Narnia began, from the story by C. S. Lewis.', dir: 'Greta Gerwig', cast: 'Emma Mackey, Daniel Craig, Meryl Streep', soon: '12 Feb' } };
+const SRC = {"avengers": "/_blob/404ca65b89464e5506cf329013f36656", "jumanji": "/_blob/a25870102248fcc0de9db0760a784759", "king": "/_blob/3b2576578e5ac0dad0d57428ca0c6b11", "eda": "/_blob/2011a2f73a20c6fa9849a11a7732bd05", "sokari": "/_blob/0cc82fb97837a6ccdab9f6afc354e11f", "iceage": "/_blob/a973e9846cc3f107ea0decd74c51ce9d", "narnia": "/_blob/53b88b87ae684975b478d6dae00fef8a"};
+const wk = [['sokari','9:30 am',0],['eda','11:45 am',0],['king','2:30 pm',2],['avengers','7:15 pm',1],['jumanji','10:15 pm',0]];
+const DAYS = [['Today', wk], ['Sat 26', [['jumanji','9:30 am',1],['avengers','12:00 pm',0],['king','3:00 pm',1],['avengers','7:30 pm',1]]], ['Sun 27', [['eda','9:30 am',0],['sokari','12:15 pm',0],['avengers','2:45 pm',0],['king','5:45 pm',0],['avengers','9:30 pm',0]]], ['Mon 28', wk.map((x) => [x[0], x[1], 0])], ['Tue 29', wk.slice(0, 4).map((x) => [x[0], x[1], 0])]];
+const NOTE = ['Seats available', 'Filling up', 'Last few seats'];
+const s = this.state, T = ['Past visits','Points','Details'];
+return { tabs: T.map((label, i) => ({ label, on: s.t === i ? 'true' : 'false', c: s.t === i ? '#FEFCF8' : '#9C9489', pick: () => this.setState({ t: i }) })), isVisits: s.t === 0, isPoints: s.t === 1, isDetails: s.t === 2,
+visits: [['sokari','13 December, 3 seats, +108 points'],['eda','28 November, 2 seats, +72 points']].map(([k, n], i) => ({ src: SRC[k], t: F[k].t, n, d: 200 + i * 90 + 'ms', grow: s.v === i ? 1.7 : 1, clip: s.v === i ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)', light: () => { if (s.v !== i) this.setState({ v: i }); } })),
+log: [['25 December','Avengers: Doomsday, tickets and food','+123'],['25 December','Spent on this booking','−200'],['13 December','Eka Gei Sokari, tickets','+108'],['1 December','Birthday bonus','+250']].map(([d, t, p]) => ({ d, t, p })) };
+}
+}
+</script>
+</body>
+</html>

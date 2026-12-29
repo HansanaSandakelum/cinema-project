@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About, careers and advertising</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45"><div style="position: sticky; top: 0; z-index: 6; height: 0"><dc-import name="SiteHeader" active="none" hint-size="100%,68px"></dc-import></div>
+<section style="position: relative; height: min(100vh, 62.500cqw); min-height: 680px; overflow: hidden"><div data-picture-slot style="position: absolute; inset: 0; width: 100%; height: 100%; background: #102948; display: flex; align-items: center; justify-content: center; color: #C9C5BC">Photo of your building</div><div style="position: absolute; left: 36px; right: 36px; bottom: 44px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px"><h1 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(46px, 7.600cqw, 170px)">New here.<br>Here to stay.</h1><p style="margin: 0; max-width: 22em; font-size: 20px; line-height: 1.4">[Two or three sentences about who opened the cinema, when, and why here.]</p></div></section>
+<section style="padding: 120px 36px 0"><h2 style="margin: 0 0 14px; font-size: 17px; font-weight: 500; color: #9C9489">Work with us</h2><ul style="margin: 0; padding: 0; list-style: none"><li><a href="#apply" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 6px 0 10px; text-decoration: none"><span style="font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; line-height: 1.06; font-size: clamp(32px, 4.700cqw, 104px)">Front of house</span><span style="color: #9C9489">Full or part time, evenings</span></a></li><li><a href="#apply" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 6px 0 10px; text-decoration: none"><span style="font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; line-height: 1.06; font-size: clamp(32px, 4.700cqw, 104px)">Projection technician</span><span style="color: #9C9489">Full time</span></a></li><li><a href="#apply" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 6px 0 10px; text-decoration: none"><span style="font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; line-height: 1.06; font-size: clamp(32px, 4.700cqw, 104px)">Kitchen and counter</span><span style="color: #9C9489">Part time, weekends</span></a></li></ul></section>
+<section class="stack" style="padding: 120px 36px 70px; display: flex; gap: 8cqw"><div style="flex: 1 1 0; min-width: 0"><h2 style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(40px, 5.600cqw, 124px)">Your ad on<br>our screen</h2><p style="margin: 20px 0 0; max-width: 24em; font-size: 20px; line-height: 1.4">Before the movie, in the foyer, or on every ticket. Tell us what you have in mind and we’ll send prices.</p></div><form style="flex: 0 1 38cqw; min-width: 0; display: flex; flex-direction: column; gap: 24px"><label style="color: #9C9489; font-size: 16px">Full name<input class="line" type="text" style="display: block; height: 50px; padding: 0; font-size: 22px"></label><label style="color: #9C9489; font-size: 16px">Company<input class="line" type="text" style="display: block; height: 50px; padding: 0; font-size: 22px"></label><label style="color: #9C9489; font-size: 16px">Email<input class="line" type="email" style="display: block; height: 50px; padding: 0; font-size: 22px"></label><label style="color: #9C9489; font-size: 16px">What would you like to run?<textarea class="line" rows="2" style="display: block; padding: 10px 0; font-size: 22px; resize: vertical"></textarea></label><div><button type="button" class="go" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap">Ask for prices</button></div></form></section>
+<div style="padding: 0 36px 28px"><footer style="display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 16px; color: #9C9489"><span style="display: inline-flex; align-items: center; min-height: 44px; margin-right: auto">© 2026 Your Cinema</span><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">About</a><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Careers</a><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Advertise</a><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Terms</a><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Privacy</a><a href="Company.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Refunds</a><a href="#fb" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Facebook</a><a href="#ig" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">Instagram</a><a href="#tt" style="display: inline-flex; align-items: center; min-height: 44px; color: #C9C5BC; text-decoration: none">TikTok</a></footer></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2050}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {  }; }
+
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

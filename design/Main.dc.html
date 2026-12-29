@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Cinema</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div data-stage style="position: relative; width: 100%; box-sizing: border-box; background: #24252A; color: #FEFCF8; container-type: inline-size; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45; height: 100vh; min-height: 680px; overflow: hidden; background: #24252A">
+<div class="stack" style="height: 100%; box-sizing: border-box; padding: 92px 36px 36px; display: flex; gap: 48px; overflow-y: auto; overflow-x: hidden"><h1 class="sr">Your Cinema, movies by day</h1>
+<div style="flex: 0 0 31cqw; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<div><div role="group" aria-label="Day" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ days }}" as="d" hint-placeholder-count="6"><button type="button" class="nav" aria-label="{{ d.say }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="flex: 1 1 60px; max-width: 92px; height: 68px; padding: 0; border: 0; border-radius: 14px; background: {{ d.b }}; color: {{ d.c }}; line-height: 1.15"><span style="display: block; font-size: 15px">{{ d.top }}</span><span style="display: block; font-size: 25px; font-weight: 500; letter-spacing: -0.04em">{{ d.num }}</span></button></sc-for></div>
+<div role="group" aria-label="Which movies" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 0 24px; padding-left: 4px"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3"><button type="button" class="word" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="position: relative; min-height: 44px; padding: 0; border: 0; background: transparent; font-size: 17px; font-weight: 500; color: {{ k.c }}">{{ k.label }}<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: #E9C780; transform-origin: 0 50%; transform: {{ k.line }}; transition: transform .45s cubic-bezier(.16,1,.3,1)"></span></button></sc-for></div></div>
+<sc-if value="{{ some }}" hint-placeholder-val="{{ true }}"><div aria-live="polite"><p style="margin: 0; overflow: hidden; padding-bottom: .12em; font-weight: 500; letter-spacing: -0.045em; line-height: 0.96; font-size: clamp(40px, min(5.500cqw, 10vh), 132px); text-wrap: balance"><span style="display: inline-block; animation: {{ anim }} .8s cubic-bezier(.16,1,.3,1) backwards">{{ title }}</span></p>
+<p style="margin: 10px 0 0; font-size: 17px; color: #D6D2C9">{{ facts }}</p>
+<p style="margin: 18px 0 0; max-width: 26em; font-size: 20px; line-height: 1.4">{{ story }}</p>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="go" onClick="{{ book }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 58px; padding: 0 30px; font-size: 19px">{{ act }}</button><button type="button" class="nav" onClick="{{ details }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 1px solid #878E96; border-radius: 14px; background: transparent; color: #FEFCF8; font-size: 17px; font-weight: 500; text-decoration: none; white-space: nowrap; min-height: 58px; border: 0; background: #2F507B">Details</button></div>
+<p style="margin: 18px 0 0; font-size: 17px; color: #D6D2C9">{{ price }}</p></div></sc-if>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div aria-live="polite"><p style="margin: 0; font-weight: 500; letter-spacing: -0.045em; line-height: 1; font-size: clamp(36px, min(4.400cqw, 8vh), 100px); text-wrap: balance">{{ noneSay }}</p><div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="go" onClick="{{ jump }}" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 30px; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 19px; font-weight: 600">{{ jumpSay }}</button></div></div></sc-if></div>
+<div style="flex: 1 1 0; min-width: 0; min-height: 420px; display: flex; gap: 10px"><sc-for list="{{ strips }}" as="s" hint-placeholder-count="5"><div style="flex: 0 0 auto; width: {{ s.w }}; min-width: 0; display: flex; flex-direction: column; transition: width .85s cubic-bezier(.16,1,.3,1)">
+<span style="height: 34px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; color: {{ s.tc }}; transition: color .4s">{{ s.time }}</span>
+<button type="button" data-pic aria-label="{{ s.aria }}" onMouseEnter="{{ s.light }}" onFocus="{{ s.light }}" onClick="{{ s.open }}" style="position: relative; flex: 1 1 0; min-height: 0; width: 100%; padding: 0; border: 0; overflow: hidden; isolation: isolate; background: #474751; outline-offset: -4px; animation: rise 1s cubic-bezier(.16,1,.3,1) {{ s.delay }} backwards"><img class="tint" src="{{ s.src }}" alt="" style="position: absolute; left: 50%; top: 0; height: 100%; width: max(100%, min((max(100vh, 680px) - 162px) * .6667, 40cqw)); transform: translateX(-50%); object-fit: cover; object-position: {{ s.pos }}"><span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,37,42,0) 30%, rgba(36,37,42,0.9))"></span>
+<span aria-hidden="true" style="position: absolute; left: min(50%, 52px); bottom: 20px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; font-size: 25px; font-weight: 500; letter-spacing: -0.03em; color: #FEFCF8">{{ s.title }}</span>
+<span style="position: absolute; inset: 0; clip-path: {{ s.clip }}; transition: clip-path .75s cubic-bezier(.16,1,.3,1)"><img src="{{ s.src }}" alt="" style="position: absolute; left: 50%; top: 0; height: 100%; width: max(100%, min((max(100vh, 680px) - 162px) * .6667, 40cqw)); transform: translateX(-50%); object-fit: cover; object-position: {{ s.pos }}"></span></button></div></sc-for></div></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 6; animation: dock .8s cubic-bezier(.16,1,.3,1) backwards"><dc-import name="SiteHeader" active="none" label="none" hint-size="100%,68px"></dc-import></div>
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 8; clip-path: {{ openClip }}; transition: clip-path .85s cubic-bezier(.7,0,.2,1)"><span aria-hidden="true" style="position: absolute; inset: 0; background: #24252A"></span><sc-if value="{{ full }}" hint-placeholder-val="{{ false }}"><dc-import name="Movie" film="{{ openId }}" day="{{ openDay }}" on-close="{{ close }}" hint-size="100%,900px"></dc-import></sc-if><img src="{{ openSrc }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; z-index: 9; pointer-events: none; opacity: {{ cover }}; transition: opacity .45s"></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { day: 0, kind: 'all', lit: 3, n: 0, open: null, box: '', wide: false, rem: {} }; }
+openFilm(id, el) {
+const pic = el.closest('[data-pic]'), r = el.closest('[data-stage]'), a = r.getBoundingClientRect(), b = pic.getBoundingClientRect(), z = a.width / r.offsetWidth || 1;
+const box = 'inset(' + (b.top - a.top) / z + 'px ' + (a.right - b.right) / z + 'px ' + (a.bottom - b.bottom) / z + 'px ' + (b.left - a.left) / z + 'px)';
+this.setState({ open: id, box, wide: false, full: false, cover: 1 });
+setTimeout(() => this.setState({ wide: true }), 40); setTimeout(() => this.setState({ full: true }), 780); setTimeout(() => this.setState({ cover: 0 }), 860); }
+renderVals() {
+const F = {
+avengers: { t: 'Avengers: Doomsday', o: '', g: 'Action', l: 'English', m: 150, len: '2h 30m', pos: '62% 40%', d: 'Heroes from three different worlds are thrown together to face Doctor Doom. None of them can stop him alone.', dir: 'Anthony and Joe Russo', cast: 'Robert Downey Jr., Chris Evans, Chris Hemsworth' },
+king: { t: 'King', o: '', g: 'Action', l: 'Hindi', m: 197, len: '3h 17m', pos: '50% 40%', d: 'A ruthless assassin trains a young woman who wants revenge for the death of her parents.', dir: 'Siddharth Anand', cast: 'Shah Rukh Khan, Suhana Khan, Deepika Padukone' },
+jumanji: { t: 'Jumanji: Open World', o: '', g: 'Adventure', l: 'English', m: 126, len: '2h 06m', pos: '50% 50%', d: 'Two worlds collide, and there is one last game to finish.', dir: '[Director]', cast: 'Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan' },
+eda: { t: 'Eda Raa', o: 'එදා රෑ', g: 'Drama', l: 'Sinhala', m: 140, len: '2h 20m', pos: '50% 50%', d: 'The life, the struggles and the songs of the singer Milton Mallawarachchi.', dir: 'Aruna Jayawardena', cast: 'Roshan Ravindra, Nethmi Roshel Rogers' },
+sokari: { t: 'Eka Gei Sokari', o: 'එක ගෙයි සොකරි', g: 'Drama', l: 'Sinhala', m: 110, len: '1h 50m', pos: '50% 40%', d: 'In a hill village in 1930s Wellassa, Sedera Menike grows up protected by her two brothers.', dir: 'Jackson Anthony', cast: 'Udari Warnakulasooriya, Akhila Dhanuddhara' },
+iceage: { t: 'Ice Age: Boiling Point', o: '', g: 'Animation', l: 'English', m: 150, len: '[Length]', pos: '50% 45%', d: 'Manny, Sid, Diego and the herd cross lava and dinosaurs to reach a part of the Lost World that nobody has seen.', dir: 'John C. Donkin', cast: 'Ray Romano, John Leguizamo, Denis Leary, Queen Latifah', soon: '5 Feb' },
+narnia: { t: 'Narnia: The Magician’s Nephew', o: '', g: 'Fantasy', l: 'English', m: 150, len: '[Length]', pos: '50% 40%', d: 'How Narnia began, from the story by C. S. Lewis.', dir: 'Greta Gerwig', cast: 'Emma Mackey, Daniel Craig, Meryl Streep', soon: '12 Feb' } };
+const SRC = {"avengers": "/_blob/404ca65b89464e5506cf329013f36656", "jumanji": "/_blob/a25870102248fcc0de9db0760a784759", "king": "/_blob/3b2576578e5ac0dad0d57428ca0c6b11", "eda": "/_blob/2011a2f73a20c6fa9849a11a7732bd05", "sokari": "/_blob/0cc82fb97837a6ccdab9f6afc354e11f", "iceage": "/_blob/a973e9846cc3f107ea0decd74c51ce9d", "narnia": "/_blob/53b88b87ae684975b478d6dae00fef8a"};
+const wk = [['sokari','9:30 am',0],['eda','11:45 am',0],['king','2:30 pm',2],['avengers','7:15 pm',1],['jumanji','10:15 pm',0]];
+const DAYS = [['Today', wk], ['Sat 26', [['jumanji','9:30 am',1],['avengers','12:00 pm',0],['king','3:00 pm',1],['avengers','7:30 pm',1]]], ['Sun 27', [['eda','9:30 am',0],['sokari','12:15 pm',0],['avengers','2:45 pm',0],['king','5:45 pm',0],['avengers','9:30 pm',0]]], ['Mon 28', wk.map((x) => [x[0], x[1], 0])], ['Tue 29', wk.slice(0, 4).map((x) => [x[0], x[1], 0])]];
+const NOTE = ['Seats available', 'Filling up', 'Last few seats'];
+const st = this.state, soon = st.day === 5;
+const full = soon ? [['iceage','Fri 5 February',0],['narnia','Fri 12 February',0]] : DAYS[st.day][1];
+const local = (x) => F[x[0]].l === 'Sinhala' || F[x[0]].l === 'Tamil', fits = (x) => st.kind === 'all' || (st.kind === 'local') === local(x), list = full.filter(fits), empty = !list.length;
+const has = (i) => i < 5 ? DAYS[i][1].some(fits) : [['iceage'],['narnia']].some(fits), nextDay = [0, 1, 2, 3, 4, 5].find((i) => i > st.day && has(i)) ?? [0, 1, 2, 3, 4, 5].find(has) ?? 0;
+const lit = Math.max(0, Math.min(st.lit, list.length - 1)), cur = list[lit] || full[0], id = cur[0], f = F[id], rest = list.length - 1, L = "min((max(100vh, 680px) - 162px) * .6667, 40cqw)";
+const D = [['Today','25','Today, Friday 25 December'],['Sat','26','Saturday 26 December'],['Sun','27','Sunday 27 December'],['Mon','28','Monday 28 December'],['Tue','29','Tuesday 29 December'],['Soon','Feb','Coming soon, February']];
+const days = D.map(([top, num, say], i) => ({ top, num, say, on: i === st.day ? 'true' : 'false', c: i === st.day ? '#FEFCF8' : has(i) ? '#D6D2C9' : '#878E96', b: i === st.day ? '#2F507B' : 'transparent', pick: () => this.setState({ day: i, lit: i === 2 ? 2 : i === 5 ? 0 : 3, n: st.n + 1 }) }));
+const strips = list.map(([k, time, s], i) => { const on = i === lit; return { title: F[k].t, time, src: SRC[k], pos: F[k].pos, w: on ? L : 'calc((100% - ' + L + ' - ' + rest * 10 + 'px) / ' + rest + ')', clip: on ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)', tc: on ? '#E9C780' : '#D6D2C9', delay: (i * 90) + 'ms', aria: F[k].t + ', ' + time + ', ' + (soon ? 'coming soon' : NOTE[s]),
+light: () => { if (st.lit !== i && !this.state.open) this.setState({ lit: i, n: st.n + 1 }); }, open: (e) => { if (window.matchMedia && !window.matchMedia('(hover: hover)').matches && !on) this.setState({ lit: i, n: st.n + 1 }); else this.openFilm(k, e.currentTarget); } }; });
+const dayName = D[st.day][2].split(' ')[0].replace(',', '');
+return { kinds: [['all','All movies'],['local','Local'],['world','International']].map(([k, label]) => ({ label, on: st.kind === k ? 'true' : 'false', c: st.kind === k ? '#FEFCF8' : '#C9C5BC', line: st.kind === k ? 'scaleX(1)' : 'scaleX(0)', pick: () => this.setState({ kind: k, lit: k === 'local' ? 0 : k === 'world' ? 1 : 3, n: st.n + 1 }) })),
+some: !empty, empty, noneSay: 'No ' + (st.kind === 'local' ? 'local' : 'international') + ' movies ' + (st.day === 0 ? 'today' : soon ? 'coming soon yet' : 'on ' + dayName), jumpSay: nextDay === 0 ? 'See today' : 'See ' + D[nextDay][2].split(' ')[0], jump: () => this.setState({ day: nextDay, lit: 0, n: st.n + 1 }),
+days, strips, anim: st.n % 2 ? 'upB' : 'upA', title: f.t, facts: soon ? f.g + ', ' + f.l : f.g + ', ' + f.len + ', ' + f.l, story: f.d, price: soon ? 'In our hall from ' + cur[1].slice(4) : NOTE[cur[2]] + ', from Rs 1,200',
+act: soon ? (st.rem[id] ? 'Reminder set' : 'Remind me') : 'Book ' + cur[1], book: () => { if (soon) this.setState({ rem: { ...st.rem, [id]: !st.rem[id] } }); else location.href = 'Booking.dc.html'; }, details: (e) => this.openFilm(id, e.currentTarget.closest('[data-stage]').querySelectorAll('button[data-pic]')[lit] || e.currentTarget),
+hasOpen: !!st.open, openId: st.open, openDay: st.day, openClip: st.wide ? 'inset(0px 0px 0px 0px)' : st.box, full: !!st.full, cover: st.cover ? 1 : 0, openSrc: SRC[st.open] || SRC.avengers, close: () => { this.setState({ cover: 1 }); setTimeout(() => this.setState({ wide: false }), 320); setTimeout(() => this.setState({ open: null, full: false }), 1200); } };
+}
+}
+</script>
+</body>
+</html>

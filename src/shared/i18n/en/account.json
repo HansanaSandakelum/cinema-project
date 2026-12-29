@@ -1,0 +1,74 @@
+{
+  "tabs": {
+    "label": "Account",
+    "tickets": "Past visits",
+    "points": "Points",
+    "details": "Details"
+  },
+  "title": { "tickets": "My tickets", "points": "My points", "details": "My details" },
+  "next": {
+    "label": "Your next visit",
+    "day": { "today": "Today", "tonight": "Tonight", "tomorrow": "Tomorrow" },
+    "line": "{{day}}, {{movie}}",
+    "seats_one": "Seat {{seats}}.",
+    "seats_other": "Seats {{seats}}.",
+    "foodBefore": "Food is ready from {{time}}.",
+    "foodInterval": "Food is ready at the interval.",
+    "show": "Show ticket",
+    "cancel": "Cancel this booking",
+    "others": "Also booked",
+    "none": "Nothing booked",
+    "noneText": "Your next ticket will be here."
+  },
+  "cancel": {
+    "title": "Cancel this booking?",
+    "text_one": "{{day}} at {{time}}, {{movie}}. Seat {{seats}} goes back on sale and your ticket stops working.",
+    "text_other": "{{day}} at {{time}}, {{movie}}. Seats {{seats}} go back on sale and your ticket stops working.",
+    "refund": "{{total}} goes back to the card you paid with.",
+    "points": "Points you used come back. Points you earned with this booking are taken off.",
+    "change": "To change your seats or time, cancel and book again.",
+    "limit": "You can cancel up to {{limit}} before the movie.",
+    "action": "Cancel booking",
+    "keep": "Keep my ticket",
+    "done": "Your booking is cancelled.",
+    "late": "This booking can no longer be cancelled here. Call us on {{hotline}}."
+  },
+  "visits": {
+    "label": "Past visits",
+    "line_one": "{{date}}, {{count}} seat",
+    "line_other": "{{date}}, {{count}} seats",
+    "again": "Book again",
+    "none": "No visits yet",
+    "noneText": "The movies you watch here will be kept in this place.",
+    "earlier": "Earlier visits",
+    "later": "Later visits",
+    "more": "Show older bookings",
+    "other": "Other bookings",
+    "otherLine": "{{movie}}, {{date}}",
+    "status": {
+      "pending": "Payment is being checked",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    }
+  },
+  "points": {
+    "worth_one": "point, worth {{value}}",
+    "worth_other": "points, worth {{value}}",
+    "history": "Points history",
+    "none": "No points yet. You get 3 for every Rs 100 you spend on tickets and food.",
+    "more": "Show older points",
+    "how": "How points work"
+  },
+  "details": {
+    "form": "My details",
+    "welcome": "Welcome. Add your name to finish your account.",
+    "mobileNote": "You sign in with this number, so it cannot be changed here.",
+    "birthday": "Birthday",
+    "birthdayNote": "Members get a free popcorn and 250 points in their birthday month.",
+    "notify": "Tell me when new tickets go on sale",
+    "save": "Save details",
+    "saved": "Your details are saved.",
+    "signOut": "Sign out",
+    "signedOut": "You are signed out."
+  }
+}

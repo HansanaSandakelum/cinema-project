@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Gemunu+Libre:wght@500;700&family=Anek+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#24252A}
+a{color:#FEFCF8}a:hover{color:#E9C780}
+:root{color-scheme:dark}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #E9C780;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.go{transition:background-color .25s,transform .25s}.go:active{transform:scale(.97)}
+.word{transition:color .3s}.word:hover{color:#FEFCF8!important}
+.line{background:transparent;border:0;border-bottom:1px solid #878E96;color:#FEFCF8;width:100%;box-sizing:border-box;border-radius:0;transition:border-color .3s}.line:focus{outline:0;border-bottom:2px solid #E9C780}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes upA{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes upB{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes seen{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dock{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes dockup{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:translateY(0)}}
+.tint{filter:grayscale(1) contrast(1.08);mix-blend-mode:luminosity;opacity:.7}
+.nav{transition:background-color .25s,color .25s}.nav:hover{background:rgba(47,80,123,0.55);color:#FEFCF8}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 8px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;color:#E9C780;background:rgba(233,199,128,0.14);transition:background-color .2s,color .2s}.chip:hover,.chip:focus-visible{background:#E9C780;color:#24252A}
+.pick{appearance:auto;height:44px;border:0;background:#24252A;color:#FEFCF8;font-size:17px;font-weight:500;cursor:pointer}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes sliver{from{clip-path:inset(0 30% 0 69%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+@container (max-width:760px){.play{top:30%!important;bottom:auto!important}.dlinks,.wide{display:none!important}.stack{flex-direction:column!important;align-items:stretch!important}.stack>*{flex-basis:auto!important;width:auto!important;max-width:none!important}.auto{height:auto!important}}
+</style>
+</helmet>
+<div style="width: 100%; font-family: 'Hanken Grotesk', 'Gemunu Libre', 'Anek Tamil', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.45"><nav aria-label="Main" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 68px; box-sizing: border-box; padding: 0 24px; background: rgba(36,37,42,0.94); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); font-size: 16px">
+<a href="Main.dc.html" aria-label="Your Cinema, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 12px; justify-self: start; text-decoration: none; color: #FEFCF8"><svg width="30" height="21" viewBox="0 0 34 24" aria-hidden="true" style="display: block"><path d="M0 0 H34 V8 a4 4 0 0 0 0 8 V24 H0 V16 a4 4 0 0 0 0 -8 Z" fill="#E9C780"></path><path d="M13 6 L23 12 L13 18 Z" fill="#24252A"></path></svg><span class="dlinks" style="font-size: 19px; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap">Your Cinema</span></a><div style="display: flex; gap: 4px"><a class="nav dlinks" href="Movies.dc.html" aria-current="{{ curMovies }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; color: {{ cMovies }}; background: {{ bMovies }}">Movies</a><a class="nav dlinks" href="Experiences.dc.html" aria-current="{{ curHall }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; color: {{ cHall }}; background: {{ bHall }}">The hall</a><a class="nav dlinks" href="Offers.dc.html" aria-current="{{ curOffers }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; color: {{ cOffers }}; background: {{ bOffers }}">Offers</a><a class="nav dlinks" href="Rewards.dc.html" aria-current="{{ curRewards }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; color: {{ cRewards }}; background: {{ bRewards }}">Rewards</a><a class="nav dlinks" href="Visit.dc.html" aria-current="{{ curVisit }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; color: {{ cVisit }}; background: {{ bVisit }}">Visit</a></div><div style="display: flex; align-items: center; justify-content: flex-end"><a class="nav" href="Movies.dc.html" aria-label="Search movies" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 44px; border-radius: 14px; color: #D6D2C9"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"></circle><path d="M13.500 13.500 L17 17"></path></svg></a>
+<a class="nav" href="Account.dc.html" aria-label="My account" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 44px; margin: 0 10px 0 2px; border-radius: 14px; color: {{ cAccount }}; background: {{ bAccount }}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3.500"></circle><path d="M3.500 17 C4.500 13.200 7 12 10 12 C13 12 15.500 13.200 16.500 17"></path></svg></a>
+<sc-if value="{{ isBtn }}" hint-placeholder-val="{{ false }}"><button type="button" class="go" onClick="{{ go }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 44px; padding: 0 20px; font-size: 16px">{{ label }}</button></sc-if>
+<sc-if value="{{ isLink }}" hint-placeholder-val="{{ true }}"><a class="go" href="{{ href }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 14px; background: #E9C780; color: #24252A; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 44px; padding: 0 20px; font-size: 16px; color: #24252A">{{ label }}</a></sc-if>
+</div></nav></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["none","Movies","Hall","Offers","Rewards","Visit","Account"],"default":"none"},"onGo":{"editor":null},"$preview":{"width":1440,"height":68}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = {  }; }
+
+renderVals() {
+const a = this.props.active ?? 'none', o = {};
+['Movies','Hall','Offers','Rewards','Visit','Account'].forEach((k) => { o['c' + k] = k === a ? '#FEFCF8' : '#D6D2C9'; o['b' + k] = k === a ? '#2F507B' : 'transparent'; o['cur' + k] = k === a ? 'page' : undefined; });
+return { ...o, isBtn: !!this.props.onGo, isLink: !this.props.onGo && this.props.label !== 'none', go: this.props.onGo, label: this.props.label ?? 'Book 7:15 pm', href: this.props.href ?? 'Booking.dc.html' };
+}
+}
+</script>
+</body>
+</html>
