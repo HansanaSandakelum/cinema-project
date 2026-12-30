@@ -20,6 +20,14 @@ or failing, ends a hold, takes a seat, and signs in a member or a staff role.
 - Member sign-in: any mobile number, code `123456`. `077 000 0001` has points, visits and a ticket
 - Promo code: `TEST10`
 
+## Documentation
+
+| File                                         | For what                                     |
+| -------------------------------------------- | -------------------------------------------- |
+| [docs/architecture.md](docs/architecture.md) | Folders, rules, and how to add a feature     |
+| [docs/debugging.md](docs/debugging.md)       | Where to look when something is wrong        |
+| [docs/api-contract.md](docs/api-contract.md) | Every endpoint. The backend is built from it |
+
 ## Commands
 
 | Command               | What it does                                           |
@@ -27,6 +35,9 @@ or failing, ends a hold, takes a seat, and signs in a member or a staff role.
 | `npm run dev`         | Starts the site                                        |
 | `npm run build`       | Checks types and builds to `dist/`                     |
 | `npm test`            | Unit, component and contract tests                     |
+| `npm run preview`     | Shows the built site from `dist/`                      |
+| `npm run typecheck`   | Checks types                                           |
+| `npm run format`      | Formats every file                                     |
 | `npm run e2e`         | Browser tests, with the Chrome on this computer        |
 | `npm run lint`        | Lint rules, folder borders included                    |
 | `npm run movies:sync` | Loads real movies from TMDB                            |
@@ -48,6 +59,17 @@ To use a real backend, set `VITE_USE_MOCKS=false` and `VITE_API_URL`. The backen
 
 Facts about the cinema, such as its name and hotline, are in `src/config/site.ts`. Text in
 [brackets] is waiting for real details.
+
+## Put it online
+
+1. Set the values above on the build server, and run `npm run build`.
+2. Upload `dist/`. The host must answer every unknown path with `index.html`, because the pages are
+   made in the browser.
+3. Turn on compression and HTTP/2. Files in `assets/` never change, so they can be cached for a year.
+   `index.html` and `mockServiceWorker.js` must not be cached.
+
+For the real opening, set `VITE_TEST_SITE=false`. This removes the test bar and lets search engines
+in.
 
 ## Real movies
 

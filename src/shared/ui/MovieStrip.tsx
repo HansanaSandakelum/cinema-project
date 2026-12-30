@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { cx } from '@/shared/lib/cx';
 import { imageSrcSet } from '@/shared/lib/imageSources';
+import { useFirstPoster } from './firstPoster';
 import { rememberPoster, useOpeningPoster } from './openingPoster';
 import { useSelectThenOpen } from './selectThenOpen';
 
@@ -42,8 +43,10 @@ export function MovieStrip(props: MovieStripProps) {
   const selecting = useSelectThenOpen(selected, onSelect, () => rememberPoster(props.posterKey));
   const openingName = useOpeningPoster(to, props.posterKey);
 
-  const image = posterUrl && !failed && (
-    <PosterLayers src={posterUrl} lit={selected} onError={() => setFailed(true)} />
+  const { waits, onLoad } = useFirstPoster(selected);
+
+  const image = posterUrl && !failed && !waits && (
+    <PosterLayers src={posterUrl} lit={selected} onLoad={onLoad} onError={() => setFailed(true)} />
   );
 
   return (
@@ -100,19 +103,28 @@ export function MovieStrip(props: MovieStripProps) {
   );
 }
 
-function PosterLayers({ src, lit, onError }: { src: string; lit: boolean; onError: () => void }) {
+interface PosterLayersProps {
+  src: string;
+  lit: boolean;
+  onLoad: (() => void) | undefined;
+  onError: () => void;
+}
+
+function PosterLayers({ src, lit, onLoad, onError }: PosterLayersProps) {
   const image = {
     src,
     srcSet: imageSrcSet(src, 'poster'),
     sizes: '40vw',
     width: 400,
     height: 600,
+    fetchPriority: lit ? 'high' : 'low',
     alt: '',
+    onLoad,
     onError,
     // As wide as an open strip, so that the picture does not change size while the strip opens.
     className:
       'absolute top-0 left-1/2 h-full w-[max(100%,var(--open,40vw))] max-w-none -translate-x-1/2 object-cover',
-  };
+  } as const;
   return (
     <>
       <img {...image} className={cx(image.className, 'unlit')} />

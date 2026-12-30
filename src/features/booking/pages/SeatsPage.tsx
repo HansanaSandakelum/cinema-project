@@ -73,7 +73,7 @@ export function SeatsPage() {
   if (seats.isError && !map) {
     return (
       <div className="side-padding flex-1">
-        <PageMeta title={t('seats.meta')} />
+        <PageMeta title={t('seats.meta')} personal />
         <PageTitle className="sr-only">{t('seats.title')}</PageTitle>
         <ErrorState
           error={seats.error}
@@ -94,7 +94,7 @@ export function SeatsPage() {
   const View = isPhone ? PhoneSeats : WideSeats;
   return (
     <>
-      <PageMeta title={`${t('seats.meta')}, ${movie.title}`} />
+      <PageMeta title={`${t('seats.meta')}, ${movie.title}`} personal />
       <View
         map={map}
         movie={movie}

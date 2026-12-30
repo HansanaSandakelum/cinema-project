@@ -1,6 +1,6 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef } from 'react';
 import { hallSection } from '@/features/hall';
-import { moviesSection } from '@/features/movies';
+import { moviesSection, TodayScreen } from '@/features/movies';
 import { offersSection } from '@/features/offers';
 import { rewardsSection } from '@/features/rewards';
 import { visitSection } from '@/features/visit';
@@ -23,12 +23,14 @@ const sections = [
  * section from its feature, add a line here and its name in layouts/homePlace.ts, which lets the
  * menus show it.
  */
-export function HomePage({ firstScreen }: { firstScreen: ReactNode }) {
+export function HomePage() {
   const box = useRef<HTMLDivElement>(null);
   usePlaceOnScreen(box);
   return (
     <div ref={box}>
-      <div data-place="today">{firstScreen}</div>
+      <div data-place="today">
+        <TodayScreen />
+      </div>
       {sections.map((section) => (
         <div key={section.name} data-place={section.name}>
           <WhenNear {...section} />

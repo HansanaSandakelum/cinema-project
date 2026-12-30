@@ -10,6 +10,11 @@ interface PosterProps {
   lit?: boolean;
   /** The first posters on a screen load at once. The rest wait until they are near. */
   eager?: boolean;
+  /** The largest picture of the first screen. It is downloaded before the others. */
+  first?: boolean;
+  /** Keeps the frame empty for now. See firstPoster.ts. */
+  waits?: boolean;
+  onLoad?: (() => void) | undefined;
   sizes?: string;
   /** Empty when the title stands beside the poster, so it is not read twice. */
   alt?: string;
@@ -22,6 +27,9 @@ export function Poster({
   src,
   lit = true,
   eager = false,
+  first = false,
+  waits = false,
+  onLoad,
   sizes = '(width >= 1000px) 20vw, (width >= 760px) 33vw, 50vw',
   alt,
   className,
@@ -30,6 +38,7 @@ export function Poster({
   const [failedSrc, setFailedSrc] = useState<string>();
   const frame = cx('relative isolate aspect-2/3 w-full overflow-hidden bg-strip', className);
 
+  if (waits) return <div className={frame} />;
   if (!src || failedSrc === src) {
     return (
       <div
@@ -50,7 +59,9 @@ export function Poster({
     width: 400,
     height: 600,
     loading: eager ? 'eager' : 'lazy',
+    fetchPriority: first ? 'high' : 'low',
     decoding: 'async',
+    onLoad,
     onError: () => setFailedSrc(src),
   } as const;
 

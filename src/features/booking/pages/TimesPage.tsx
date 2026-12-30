@@ -57,7 +57,7 @@ export function TimesPage() {
     }
     return (
       <div className="side-padding flex-1 py-8">
-        <PageMeta title={t('times.meta')} />
+        <PageMeta title={t('times.meta')} personal />
         <PageTitle className="sr-only">{t('times.title')}</PageTitle>
         {movies.isError ? (
           <ErrorState
@@ -101,7 +101,11 @@ function Times({ movie, changing }: { movie: Movie; changing: string | undefined
 
   return (
     <div className="side-padding flex flex-1 flex-col pt-8 pb-10 max-sm:pt-5">
-      <PageMeta title={`${t('times.meta')}, ${movie.title}`} />
+      <PageMeta
+        title={`${t('times.meta')}, ${movie.title}`}
+        description={t('times.description', { title: movie.title })}
+        image={movie.backdropUrl ?? movie.posterUrl}
+      />
       <div className="mx-auto flex w-full max-w-280 gap-[4vw]">
         {movie.posterUrl && (
           <img

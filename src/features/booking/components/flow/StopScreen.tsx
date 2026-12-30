@@ -17,7 +17,7 @@ export function StopScreen({ title, children, actions }: StopScreenProps) {
   }, [title]);
   return (
     <div ref={box} className="side-padding flex flex-1 flex-col justify-center py-14">
-      <PageMeta title={title} />
+      <PageMeta title={title} personal />
       <RisingTitle text={title} className="max-w-[12em] text-hero" />
       <div className="motion-seen mt-6 max-w-[34em] space-y-2 text-xl text-mist">{children}</div>
       {actions && <div className="motion-seen mt-8 flex flex-wrap gap-2.5">{actions}</div>}

@@ -33,7 +33,7 @@ export function TicketPage() {
   if (data?.status === 'paid' && data.qrPayload) {
     return (
       <>
-        <PageMeta title={t('ticket.meta')} />
+        <PageMeta title={t('ticket.meta')} personal />
         <TicketView booking={data} qrPayload={data.qrPayload} />
       </>
     );

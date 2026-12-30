@@ -72,6 +72,8 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* What takes focus never stops under the fixed bars, at the top or at the bottom of a phone. */
+    scroll-padding-block: 7rem;
   }
   body {
     background: var(--color-page);

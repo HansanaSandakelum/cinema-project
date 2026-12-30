@@ -27,7 +27,7 @@ export function AccountLayout() {
   if (me.data === null) return <Navigate {...signInFrom(pathname)} replace />;
   return (
     <div className="side-padding min-h-[80dvh] py-10">
-      <PageMeta title={t(`title.${tabOf(pathname)}`)} />
+      <PageMeta title={t(`title.${tabOf(pathname)}`)} personal />
       <PageTitle className="sr-only">{t(`title.${tabOf(pathname)}`)}</PageTitle>
       {me.error ? (
         <ErrorState error={me.error} onRetry={() => void me.refetch()} retrying={me.isFetching} />
@@ -62,7 +62,7 @@ function AccountReady({ member }: { member: Member }) {
 
   return (
     <div className="side-padding relative isolate flex flex-col gap-x-[4vw] pb-9 md:-mt-(--top) md:min-h-[max(100dvh,42.5rem)] md:flex-row md:pt-[calc(var(--top)+1rem)]">
-      <PageMeta title={t(`title.${tab}`)} />
+      <PageMeta title={t(`title.${tab}`)} personal />
       <PageTitle className="sr-only">{t(`title.${tab}`)}</PageTitle>
       {next && (
         <NextVisitPoster key={next.reference} movie={next.movie} phone={tab === 'tickets'} />

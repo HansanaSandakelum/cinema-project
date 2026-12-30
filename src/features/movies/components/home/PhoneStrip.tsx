@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { cx } from '@/shared/lib/cx';
 import { imageSrcSet } from '@/shared/lib/imageSources';
+import { useFirstPoster } from '@/shared/ui/firstPoster';
 import { rememberPoster, useOpeningPoster } from '@/shared/ui/openingPoster';
 import { useSelectThenOpen } from '@/shared/ui/selectThenOpen';
 
@@ -32,6 +33,7 @@ export function PhoneStrip(props: PhoneStripProps) {
     rememberPoster(props.posterKey),
   );
   const openingName = useOpeningPoster(to, props.posterKey);
+  const { waits, onLoad } = useFirstPoster(selected);
   const style = {
     '--delay': `${props.index * 80}ms`,
     flex: `${selected ? 430 : props.size} 1 0%`,
@@ -43,7 +45,9 @@ export function PhoneStrip(props: PhoneStripProps) {
     sizes: '100vw',
     width: 400,
     height: 600,
+    fetchPriority: selected ? ('high' as const) : ('low' as const),
     alt: '',
+    onLoad,
     onError: () => setFailed(true),
     className: 'absolute top-[38%] left-0 aspect-2/3 h-auto w-full -translate-y-[42%] object-cover',
   };
@@ -60,7 +64,7 @@ export function PhoneStrip(props: PhoneStripProps) {
         selected && 'min-h-60',
       )}
     >
-      {image && !failed && (
+      {image && !failed && !waits && (
         <>
           <img {...image} className={cx(image.className, 'unlit')} />
           <span className="absolute inset-0 bg-page/70" />

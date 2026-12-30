@@ -5,12 +5,13 @@ import { db } from '@/mocks/db/store';
 import { addDays, toCinemaDate } from '@/shared/lib/dates';
 import { startMockServer } from '@/test/mockServer';
 import { renderPage, scrollToSections } from '@/test/renderPage';
-import { homePage } from '@/app/pages/homeRoute';
+import { HomePage } from '@/app/pages/HomePage';
 import { moviePage, moviesPage } from '@/features/movies';
 import { offersPage } from '@/features/offers';
 
 startMockServer();
 
+const homePage = async () => ({ Component: HomePage });
 const today = () => toCinemaDate(new Date());
 const address = () => screen.getByTestId('address').textContent;
 const slow = { timeout: 4000 };

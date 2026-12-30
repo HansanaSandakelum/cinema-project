@@ -382,7 +382,7 @@ test('times: one press on a time carries on, and a sold-out time cannot be press
   const times = screen.getByRole('list', { name: 'Times' });
   expect(times).toHaveTextContent('From Rs');
   await userEvent.click(within(times).getAllByRole('link').at(-1)!);
-  expect(address()).toBe(`/book/${one.id}/seats`);
+  await waitFor(() => expect(address()).toBe(`/book/${one.id}/seats`), slow);
   expect(await screen.findByRole('dialog', { name: 'How many tickets?' }, slow)).toBeVisible();
   cleanup();
 

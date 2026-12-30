@@ -13,6 +13,7 @@ import { PageMeta, PageTitle } from '@/shared/ui/PageTitle';
 import { usePageAction } from '@/shared/ui/pageAction';
 import { RisingTitle } from '@/shared/ui/RisingTitle';
 import { Skeleton, SkeletonGroup } from '@/shared/ui/Skeleton';
+import { StructuredData } from '@/shared/ui/StructuredData';
 import { useMovie } from '../api/movieQueries';
 import { MovieBackdrop } from '../components/movie/MovieBackdrop';
 import { MovieTimes } from '../components/movie/MovieTimes';
@@ -20,6 +21,7 @@ import { TrailerButton } from '../components/movie/TrailerButton';
 import { movieFacts } from '../components/useMovieFacts';
 import { useReminder } from '../components/useReminder';
 import type { Movie } from '../model/schemas';
+import { movieFactsForSearch } from '../model/structuredData';
 import { titleLang } from '../model/titleLang';
 
 export function MoviePage() {
@@ -32,7 +34,7 @@ export function MoviePage() {
   const isMissing = error instanceof ApiError && error.code === 'NOT_FOUND';
   return (
     <div className="side-padding pt-6">
-      <PageMeta title={t('movie.missing')} />
+      <PageMeta title={t('movie.missing')} personal />
       <PageTitle className="sr-only">{t('movie.missing')}</PageTitle>
       {isMissing ? (
         <EmptyState
@@ -61,6 +63,7 @@ function MovieReady({ movie }: { movie: Movie }) {
 
   const showings = (week.data ?? []).filter(({ movieId }) => movieId === movie.id);
   const days = upcomingByDay(showings, now);
+  const upcoming = days.flatMap((day) => day.showings);
   const isOnSale = days.some((day) => day.showings.some((one) => canBook(one, now)));
 
   usePageAction(
@@ -76,7 +79,12 @@ function MovieReady({ movie }: { movie: Movie }) {
 
   return (
     <article className="relative -mt-(--top) flex min-h-[max(100dvh,42.5rem)] flex-col pt-(--top)">
-      <PageMeta title={movie.title} description={movie.synopsis} image={movie.posterUrl} />
+      <PageMeta
+        title={movie.title}
+        description={movie.synopsis}
+        image={movie.backdropUrl ?? movie.posterUrl}
+      />
+      <StructuredData facts={movieFactsForSearch(movie, upcoming, window.location.origin)} />
       <MovieBackdrop movie={movie} />
       <CloseLink />
       {movie.trailerUrl && (

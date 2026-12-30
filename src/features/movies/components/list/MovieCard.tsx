@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { cx } from '@/shared/lib/cx';
 import { formatDayMonth, formatDuration, type CinemaDate } from '@/shared/lib/dates';
+import { useFirstPoster } from '@/shared/ui/firstPoster';
 import { Poster } from '@/shared/ui/Poster';
 import { rememberPoster, useOpeningPoster } from '@/shared/ui/openingPoster';
 import { useSelectThenOpen } from '@/shared/ui/selectThenOpen';
@@ -43,6 +44,9 @@ export function MovieCard(props: MovieCardProps) {
   const posterKey = `card ${movie.id}`;
   const remember = () => rememberPoster(posterKey);
   const openingName = useOpeningPoster(to, posterKey);
+  // On the home page the cards stand further down, below the poster that matters there.
+  const isFirst = panel === 'times' && index === 0;
+  const { waits, onLoad } = useFirstPoster(isFirst);
   const { onMouseEnter, ...selecting } = useSelectThenOpen(open, onOpen, remember);
 
   const when =
@@ -79,7 +83,10 @@ export function MovieCard(props: MovieCardProps) {
             title={movie.title}
             src={movie.posterUrl}
             alt=""
-            eager={index < FIRST_SCREEN}
+            eager={panel === 'times' && index < FIRST_SCREEN}
+            first={isFirst}
+            waits={waits}
+            onLoad={onLoad}
             sizes="(width >= 1000px) 20vw, (width >= 760px) 33vw, 50vw"
             className={cx(
               'transition-transform duration-900 ease-out-soft',

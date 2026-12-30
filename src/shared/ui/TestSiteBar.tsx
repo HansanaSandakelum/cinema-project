@@ -8,8 +8,11 @@ export function TestSiteBar() {
   const { t } = useTranslation();
   if (!site.isTestSite) return null;
   return (
-    <p className="flex h-8 items-center justify-center bg-highlight px-3 text-center text-sm font-semibold text-ink">
-      {t('testSite')}
-    </p>
+    <section
+      aria-label={t('testSiteLabel')}
+      className="flex h-8 items-center justify-center bg-highlight px-3 text-center text-sm font-semibold text-ink"
+    >
+      <p>{t('testSite')}</p>
+    </section>
   );
 }

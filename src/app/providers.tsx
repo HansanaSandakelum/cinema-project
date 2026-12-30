@@ -1,7 +1,7 @@
-import { QueryClientProvider } from '@tanstack/react-query';
-import { lazy, Suspense, useState, type ReactNode } from 'react';
+import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { env } from '@/config/env';
-import { createQueryClient } from '@/shared/api/queryClient';
+import { queryClient } from '@/shared/api/queryClient';
 import { ToastProvider } from '@/shared/ui/Toast';
 import { AppErrorBoundary } from './errors/AppErrorBoundary';
 
@@ -16,11 +16,16 @@ const DevPanel =
     ? lazy(async () => ({ default: (await import('@/mocks/DevPanel')).DevPanel }))
     : null;
 
-export function Providers({ children }: { children: ReactNode }) {
-  const [queryClient] = useState(createQueryClient);
+interface ProvidersProps {
+  children: ReactNode;
+  /** Tests give each page its own, so that nothing is remembered from the test before. */
+  client?: QueryClient;
+}
+
+export function Providers({ children, client = queryClient }: ProvidersProps) {
   return (
     <AppErrorBoundary>
-      <QueryClientProvider client={queryClient}>
+      <QueryClientProvider client={client}>
         <ToastProvider>
           {children}
           {DevPanel && (

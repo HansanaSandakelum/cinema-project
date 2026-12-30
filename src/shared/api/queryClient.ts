@@ -12,3 +12,6 @@ export const createQueryClient = () =>
       mutations: { retry: false },
     },
   });
+
+/** The one of the running site. The router uses it to ask for data before a page is ready. */
+export const queryClient = createQueryClient();

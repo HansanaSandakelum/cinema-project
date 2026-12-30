@@ -3,6 +3,7 @@ import {
   copyWeekInputSchema,
   findClash,
   hallFreeAt,
+  LOW_STOCK,
   showtimeInputSchema,
   showtimeUpdateSchema,
   type AdminShowtime,
@@ -31,7 +32,6 @@ import { currentStaff, found, route, toFullList } from '../server/route';
 /** Sample food spend for each person who has no booking in the mock data. */
 const CROWD_FOOD = 330;
 const LATE_SHOW_FROM = 21 * 60;
-const LOW_STOCK = 20;
 
 const onSale = () => db().showtimes.filter((showtime) => !showtime.removed);
 const showingsOn = (date: CinemaDate) =>

@@ -27,16 +27,18 @@ export function SignInPage() {
       style={{ '--top': testBarHeight } as CSSProperties}
       className="relative isolate flex min-h-[max(100dvh,40rem)] flex-col overflow-clip"
     >
-      <PageMeta title={t('meta')} />
+      <PageMeta title={t('meta')} description={t('description')} />
       <PosterWall />
       <TestSiteBar />
-      <Link
-        to={closeTo}
-        aria-label={t(closeTo === '/' ? 'closeHome' : 'close')}
-        className="motion-press motion-fade absolute top-[calc(var(--top)+1.25rem)] right-4.5 z-1 flex size-13 items-center justify-center rounded-2xl bg-panel/80 hover:bg-seat sm:right-6"
-      >
-        <CloseIcon />
-      </Link>
+      <header>
+        <Link
+          to={closeTo}
+          aria-label={t(closeTo === '/' ? 'closeHome' : 'close')}
+          className="motion-press motion-fade absolute top-[calc(var(--top)+1.25rem)] right-4.5 z-1 flex size-13 items-center justify-center rounded-2xl bg-panel/80 hover:bg-seat sm:right-6"
+        >
+          <CloseIcon />
+        </Link>
+      </header>
       <main
         id="content"
         className="side-padding flex flex-1 flex-col items-center justify-center pt-20 pb-20"

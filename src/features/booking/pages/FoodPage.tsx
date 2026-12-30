@@ -69,7 +69,7 @@ export function FoodPage() {
 
   return (
     <div className="side-padding flex flex-1 flex-col pt-5 pb-4 max-sm:pt-1 max-sm:pb-4">
-      <PageMeta title={t('food.meta')} />
+      <PageMeta title={t('food.meta')} personal />
       <div className="flex flex-wrap items-center justify-between gap-x-8">
         <PageTitle className="text-[2.25rem] leading-none font-medium tracking-[-0.045em] max-sm:text-[1.75rem]">
           {t('food.title')}

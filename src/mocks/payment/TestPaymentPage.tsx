@@ -24,7 +24,7 @@ export function TestPaymentPage() {
   const send = (result: TestPaymentResult) => () => payment.mutate(result);
   return (
     <main id="content" className="side-padding min-h-dvh border-8 border-highlight py-16">
-      <PageMeta title={t('payment.title')} />
+      <PageMeta title={t('payment.title')} personal />
       <PageTitle className="display text-hero">{t('payment.title')}</PageTitle>
       <p className="mt-5 max-w-[34em] text-xl">{t('payment.text')}</p>
       <p className="mt-3 text-mist">{t('payment.reference', { reference })}</p>

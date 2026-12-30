@@ -180,6 +180,7 @@
   },
   "times": {
     "meta": "Pick a time",
+    "description": "Every time for {{title}} this week. Pick one to choose your seats.",
     "title": "Pick a time",
     "days": "Day",
     "list": "Times",

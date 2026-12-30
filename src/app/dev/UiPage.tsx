@@ -27,7 +27,7 @@ export function UiPage() {
   const { t } = useTranslation('dev');
   return (
     <main id="content" className="side-padding py-14">
-      <PageMeta title={t('ui.title')} />
+      <PageMeta title={t('ui.title')} personal />
       <div className="overflow-hidden pb-[0.12em]">
         <PageTitle className="display animate-letters text-hero">{t('ui.title')}</PageTitle>
       </div>

@@ -31,6 +31,12 @@ export {
 /** For signing out. The booking store loads only when it is needed. */
 export const forgetBookings = async () => (await import('./model/forget')).forgetEverything();
 
+/** The seat map with its texts, for staff who move somebody to other seats. */
+export const seatMapView = async () => {
+  await import('./text');
+  return { default: (await import('./components/seats/SeatMapView')).SeatMapView };
+};
+
 /** The booking steps and the ticket load only when somebody opens them. */
 export const bookingLayout = async () => ({
   Component: (await import('./components/flow/BookingLayout')).BookingLayout,

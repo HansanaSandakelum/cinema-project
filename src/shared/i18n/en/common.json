@@ -1,5 +1,6 @@
 {
   "skipToContent": "Skip to content",
+  "testSiteLabel": "Notice",
   "testSite": "Test site. Showtimes and bookings are not real.",
   "close": "Close",
   "cancel": "Cancel",
@@ -91,9 +92,5 @@
     "title": "This page is not here",
     "text": "The address may be old or have a typing mistake.",
     "action": "See all movies"
-  },
-  "later": {
-    "title": "Not built yet",
-    "text": "This page comes in phase {{phase}}."
   }
 }

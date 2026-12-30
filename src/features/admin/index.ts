@@ -48,3 +48,31 @@ export {
 } from './staff/model/schemas';
 export { getToday } from './today/api/todayApi';
 export { type AdminToday, type Attention } from './today/model/schemas';
+export { useStaffMe } from './staff/api/staffQueries';
+export { LOW_STOCK } from './food/model/foodForm';
+
+/** Each page loads only when somebody opens it. */
+export const todayPage = async () => ({
+  Component: (await import('./today/pages/TodayPage')).TodayPage,
+});
+export const schedulePage = async () => ({
+  Component: (await import('./schedule/pages/SchedulePage')).SchedulePage,
+});
+export const moviesPage = async () => ({
+  Component: (await import('./movies/pages/MoviesPage')).MoviesPage,
+});
+export const bookingsPage = async () => ({
+  Component: (await import('./bookings/pages/BookingsPage')).BookingsPage,
+});
+export const foodPage = async () => ({
+  Component: (await import('./food/pages/FoodPage')).FoodPage,
+});
+export const offersPage = async () => ({
+  Component: (await import('./offers/pages/OffersPage')).OffersPage,
+});
+export const membersPage = async () => ({
+  Component: (await import('./members/pages/MembersPage')).MembersPage,
+});
+export const staffPage = async () => ({
+  Component: (await import('./staff/pages/StaffPage')).StaffPage,
+});

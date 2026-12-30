@@ -16,6 +16,8 @@ const pages = [
   '/careers?job=projection',
   '/advertise',
   '/policies/terms',
+  '/policies/privacy',
+  '/policies/refunds',
   '/credits',
   '/rewards',
   '/sign-in',

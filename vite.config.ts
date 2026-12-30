@@ -34,6 +34,8 @@ function searchEngines(blocked: boolean): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
+    // Browser tests may run beside `npm run dev`, so they keep their own prepared packages.
+    ...(mode === 'test' && { cacheDir: 'node_modules/.vite-test' }),
     plugins: [react(), tailwindcss(), searchEngines(env.VITE_TEST_SITE !== 'false')],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     // Known from the start, so that opening a page for the first time does not reload it.

@@ -10,7 +10,7 @@ export function PaymentPage() {
   const me = useMe();
   return (
     <>
-      <PageMeta title={t('pay.meta')} />
+      <PageMeta title={t('pay.meta')} personal />
       {me.isPending ? (
         <SkeletonGroup className="side-padding grid flex-1 gap-[8vw] py-10 lg:grid-cols-2">
           <Skeleton className="h-80" />

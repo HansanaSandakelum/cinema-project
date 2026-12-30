@@ -5,6 +5,7 @@ import { rupees } from '@/shared/lib/money';
 import { catalogue } from './catalogue';
 import { firstSlot, homeDays, nextDayWith, openingDay, slotsOf, SOON } from './homeDays';
 import type { Movie } from './schemas';
+import { movieFactsForSearch } from './structuredData';
 import { trailerEmbedUrl } from './trailer';
 
 const movie = (id: string, more: Partial<Movie> = {}): Movie => ({
@@ -116,4 +117,30 @@ test('only YouTube trailers play inside the page', () => {
   expect(trailerEmbedUrl('https://youtu.be/abc')).toContain('youtube-nocookie.com/embed/abc');
   expect(trailerEmbedUrl('https://example.com/watch?v=abc')).toBeNull();
   expect(trailerEmbedUrl('https://youtu.be/abc/"onload')).toBeNull();
+});
+
+test('facts for search engines are whole, and leave out what is not known', () => {
+  const facts = movieFactsForSearch(
+    movie('king', { posterUrl: '/king.jpg', director: '[Director]', durationMin: 100 }),
+    [showing('king', FRI, 19), showing('king', SAT, 19, { availability: 'sold_out' })],
+    'https://cinema.example',
+  );
+  const [about, ...events] = JSON.parse(JSON.stringify(facts))['@graph'];
+  expect(about).toMatchObject({
+    '@type': 'Movie',
+    url: 'https://cinema.example/movies/king',
+    image: 'https://cinema.example/king.jpg',
+    duration: 'PT100M',
+  });
+  expect(about).not.toHaveProperty('director');
+  expect(about).not.toHaveProperty('actor');
+  expect(events).toHaveLength(2);
+  expect(events[0]).toMatchObject({
+    '@type': 'ScreeningEvent',
+    startDate: fromCinemaTime(FRI, 19 * 60),
+    workPresented: { '@id': about['@id'] },
+    offers: { price: 1200, priceCurrency: 'LKR', availability: 'https://schema.org/InStock' },
+  });
+  expect(events[1].offers.availability).toBe('https://schema.org/SoldOut');
+  expect(JSON.stringify(facts)).not.toMatch(/"\[/);
 });

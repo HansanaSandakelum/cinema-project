@@ -13,33 +13,37 @@ import {
 } from '@/features/booking';
 import { aboutPage, advertisePage, careersPage, creditsPage, policyPage } from '@/features/company';
 import { hallPage } from '@/features/hall';
-import { moviePage, moviesPage } from '@/features/movies';
+import { moviePage, moviesPage, prefetchMovies } from '@/features/movies';
 import { offersPage } from '@/features/offers';
 import { rewardsPage } from '@/features/rewards';
+import { prefetchWeek } from '@/features/showtimes';
 import { visitPage } from '@/features/visit';
+import { queryClient } from '@/shared/api/queryClient';
 import { RouteError } from './errors/RouteError';
 import { RootLayout } from './layouts/RootLayout';
 import { SiteLayout } from './layouts/SiteLayout';
-import { homePage } from './pages/homeRoute';
-import { LaterPage } from './pages/LaterPage';
+import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
-
-/** Routes whose pages come in a later phase. */
-const later = (phase: number, ...paths: string[]): RouteObject[] =>
-  paths.map((path) => ({ path, element: <LaterPage phase={phase} /> }));
 
 /** Catches a broken page inside its layout, so that the menu stays. */
 const guarded = (children: RouteObject[]): RouteObject[] => [
   { element: <Outlet />, errorElement: <RouteError />, children },
 ];
 
+/** Asks for the movies and times while the page is loading. The page itself shows any failure. */
+function browseData() {
+  void prefetchMovies(queryClient);
+  void prefetchWeek(queryClient);
+  return null;
+}
+
 const siteRoutes: RouteObject = {
   element: <SiteLayout />,
   errorElement: <RouteError />,
   children: guarded([
-    { path: '/', lazy: homePage },
-    { path: '/movies', lazy: moviesPage },
-    { path: '/movies/:slug', lazy: moviePage },
+    { path: '/', loader: browseData, element: <HomePage /> },
+    { path: '/movies', loader: browseData, lazy: moviesPage },
+    { path: '/movies/:slug', loader: browseData, lazy: moviePage },
     { path: '/hall', lazy: hallPage },
     { path: '/offers', lazy: offersPage },
     { path: '/visit', lazy: visitPage },
@@ -90,17 +94,26 @@ const bookingRoutes: RouteObject = {
 
 const timesRoute: RouteObject = {
   path: '/movies/:slug/tickets',
+  loader: browseData,
   lazy: timesPage,
   errorElement: <RouteError />,
 };
 
+/** The whole of staff admin is one more bundle, so that visitors never download any of it. */
+const staff = () => import('@/features/admin');
 const adminRoutes: RouteObject = {
   path: '/admin',
   lazy: async () => ({ Component: (await import('./layouts/AdminLayout')).AdminLayout }),
   errorElement: <RouteError />,
   children: guarded([
-    { index: true, element: <LaterPage phase={6} /> },
-    ...later(6, 'schedule', 'movies', 'bookings', 'food', 'offers', 'members', 'staff'),
+    { index: true, lazy: async () => (await staff()).todayPage() },
+    { path: 'schedule', lazy: async () => (await staff()).schedulePage() },
+    { path: 'movies', lazy: async () => (await staff()).moviesPage() },
+    { path: 'bookings', lazy: async () => (await staff()).bookingsPage() },
+    { path: 'food', lazy: async () => (await staff()).foodPage() },
+    { path: 'offers', lazy: async () => (await staff()).offersPage() },
+    { path: 'members', lazy: async () => (await staff()).membersPage() },
+    { path: 'staff', lazy: async () => (await staff()).staffPage() },
     { path: '*', element: <NotFoundPage /> },
   ]),
 };

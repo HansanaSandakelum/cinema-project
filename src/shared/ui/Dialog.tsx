@@ -32,6 +32,9 @@ export function Dialog(props: DialogProps) {
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
+            // Closing can also have led somewhere new, which has the focus already.
+            const { activeElement } = document;
+            if (activeElement?.isConnected && activeElement !== document.body) return;
             // The button that opened it can be gone, for example after cancelling a booking.
             // One that opened by itself has no button.
             const target =

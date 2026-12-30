@@ -157,9 +157,10 @@ test('a payment fails and is tried again', async ({ page }) => {
 });
 
 test('a payment that stays pending says so and shows the reference', async ({ page }) => {
+  // Before the first page: changing the clock of a running page can lose its timers.
+  await page.clock.install();
   await toPayment(page);
   await fillAndPay(page);
-  await page.clock.install();
   await page.getByRole('button', { name: 'Leave pending' }).click();
   await expect(page).toHaveURL('/book/return');
   await expect(page.getByRole('heading', { name: 'Checking your payment' })).toBeVisible({

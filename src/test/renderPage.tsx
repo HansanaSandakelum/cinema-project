@@ -8,6 +8,7 @@ import {
 } from 'react-router';
 import type { ComponentType } from 'react';
 import { Providers } from '@/app/providers';
+import { createQueryClient } from '@/shared/api/queryClient';
 import { PageActionContext, type PageAction } from '@/shared/ui/pageAction';
 import { useState } from 'react';
 import { ActionButton } from '@/app/layouts/ActionButton';
@@ -45,7 +46,7 @@ export function renderRoutes(routes: RouteObject[], address: string) {
     { initialEntries: [address] },
   );
   return render(
-    <Providers>
+    <Providers client={createQueryClient()}>
       <RouterProvider router={router} />
     </Providers>,
   );

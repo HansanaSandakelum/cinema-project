@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { addDays, type CinemaDate } from '@/shared/lib/dates';
+import { queryOptions, useQuery, type QueryClient } from '@tanstack/react-query';
+import { addDays, toCinemaDate, type CinemaDate } from '@/shared/lib/dates';
 import { getSeatMap, getShowtime, getShowtimes, type ShowtimeFilters } from './showtimesApi';
 
 export const showtimeKeys = {
@@ -9,16 +9,25 @@ export const showtimeKeys = {
   seats: (id: string) => [...showtimeKeys.all, 'seats', id] as const,
 };
 
-/** Every showing from today to six days later. The browse pages share this one answer. */
-export function useWeekOfShowtimes(today: CinemaDate) {
+function weekQuery(today: CinemaDate) {
   const filters = { from: today, to: addDays(today, 6) };
-  return useQuery({
+  return queryOptions({
     queryKey: showtimeKeys.list(filters),
     queryFn: ({ signal }) => getShowtimes(filters, signal),
+  });
+}
+
+/** Every showing from today to six days later. The browse pages share this one answer. */
+export const useWeekOfShowtimes = (today: CinemaDate) =>
+  useQuery({
+    ...weekQuery(today),
     select: (list) => list.items,
     refetchInterval: 5 * 60_000,
   });
-}
+
+/** Asks for the week while the code of the page is still loading. */
+export const prefetchWeek = (client: QueryClient) =>
+  client.prefetchQuery(weekQuery(toCinemaDate(new Date())));
 
 /** Waits until there is a showing to ask about. */
 export function useSeatMap(showtimeId: string | undefined) {

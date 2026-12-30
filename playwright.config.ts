@@ -12,7 +12,9 @@ export default defineConfig({
     timezoneId: 'America/New_York', // Proves that times are Colombo times, not the visitor's.
   },
   webServer: {
-    command: 'npx vite --port 5174 --strictPort',
+    // Test mode shows the supplied movies, whatever `movies:sync` left on this computer.
+    command: 'npx vite --mode test --port 5174 --strictPort',
+    env: { VITE_API_URL: '', VITE_USE_MOCKS: 'true', VITE_TEST_SITE: 'true' },
     url: 'http://localhost:5174',
     reuseExistingServer: true,
   },

@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query';
 import type { Movie, ReminderInput } from '../model/schemas';
 import { createReminder, getMovie, getMovies } from './moviesApi';
 
@@ -9,14 +15,16 @@ export const movieKeys = {
   reminders: () => [...movieKeys.all, 'reminders'] as const,
 };
 
+const listQuery = queryOptions({
+  queryKey: movieKeys.list(),
+  queryFn: ({ signal }) => getMovies({}, signal),
+});
+
 /** Every movie that is showing or coming soon. The browse pages share this one answer. */
-export function useMovies() {
-  return useQuery({
-    queryKey: movieKeys.list(),
-    queryFn: ({ signal }) => getMovies({}, signal),
-    select: (list) => list.items,
-  });
-}
+export const useMovies = () => useQuery({ ...listQuery, select: (list) => list.items });
+
+/** Asks for the movies while the code of the page is still loading. */
+export const prefetchMovies = (client: QueryClient) => client.prefetchQuery(listQuery);
 
 /** Shows what the list already knows about the movie while the full answer is on its way. */
 export function useMovie(slug: string) {

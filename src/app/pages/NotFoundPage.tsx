@@ -6,7 +6,7 @@ export function NotFoundPage() {
   const { t } = useTranslation();
   return (
     <div className="side-padding py-16">
-      <PageMeta title={t('notFound.title')} />
+      <PageMeta title={t('notFound.title')} personal />
       <div className="overflow-hidden pb-[0.12em]">
         <PageTitle className="display animate-letters text-hero">{t('notFound.title')}</PageTitle>
       </div>

@@ -28,6 +28,7 @@ export function MovieBackdrop({ movie }: { movie: Movie }) {
           alt=""
           width={400}
           height={600}
+          fetchPriority="high"
           onError={() => setFailed(true)}
           style={{ viewTransitionName: 'open-poster' }}
           className={`motion-settle absolute top-0 right-0 aspect-2/3 h-auto w-full object-cover sm:right-[5vw] sm:h-full sm:w-auto ${fade}`}
